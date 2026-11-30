@@ -60,7 +60,7 @@
   <img src="docs/img/eyes-button.png" width="49%" alt="Button eyes in rose">
 </p>
 
-<p align="center"><b>Custom skins</b><br>Fan-made examples created with an AI chatbot and shown here as previews.</p>
+<p align="center"><b>Custom skins</b><br>Fan-made examples created with an AI chatbot. <a href="https://drive.google.com/drive/folders/1_VOiW8M_9Lz_kZR_Q8r-gX8wkcXqCck5?usp=sharing">Browse the skin folders on Google Drive</a>.</p>
 
 <p align="center">
   <img src="docs/img/skin-knight.png" width="32%" alt="A dark knight skin">
