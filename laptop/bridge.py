@@ -276,7 +276,7 @@ AI_SITES = {"claude.ai": "Claude", "chatgpt.com": "ChatGPT", "chat.openai.com": 
             "aistudio.google.com": "AI Studio", "perplexity.ai": "Perplexity", "copilot.microsoft.com": "Copilot",
             "chat.deepseek.com": "DeepSeek", "grok.com": "Grok", "chat.mistral.ai": "Le Chat"}
 BROWSERS = re.compile(r"chrom|brave|firefox|edge|opera|vivaldi", re.I)
-KNOWN_AI = ("Claude Code", "Gemini CLI", "opencode", "Claude", "ChatGPT", "Antigravity")  # listed on the dashboard from the start
+KNOWN_AI = ("Codex", "Claude Code", "Gemini CLI", "opencode", "Claude", "ChatGPT", "Antigravity")  # listed on the dashboard from the start
 KINDS = ("ask", "done", "app", "notify", "test")  # agent asks / agent finished / AI app notification / any other app / test
 APPS_FILE = paths.config("apps.json")
 

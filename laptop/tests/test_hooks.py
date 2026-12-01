@@ -4,15 +4,20 @@ recognise the user's existing `python3 -I .../attention.py` lines, back up once,
 Run: python3 -I laptop/tests/test_hooks.py   (never touches the real home folder)"""
 import json
 import os
+import shutil
 import sys
 import tempfile
+from io import StringIO
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 tmp = tempfile.mkdtemp(prefix="chip-hooks-")
 os.environ["HOME"] = os.environ["USERPROFILE"] = tmp
 os.environ["CHIP_CONFIG_DIR"] = os.path.join(tmp, "cfg")
+os.environ.pop("CODEX_HOME", None)
 import hooks  # noqa: E402
+import attention  # noqa: E402
 
 fails = []
 
@@ -36,6 +41,54 @@ def put(agent, data):
 
 check("temp home in use", hooks.home() == tmp, hooks.home())
 check("nothing installed in an empty home", not any(a["installed"] for a in hooks.listing()["agents"]))
+
+# Codex owns only its two alert hooks and uses a separate user-level file.
+check("Codex defaults to ~/.codex/hooks.json", hooks.target("codex") == os.path.join(tmp, ".codex", "hooks.json"))
+with patch.dict(os.environ, {"CODEX_HOME": os.path.join(tmp, "custom-codex")}):
+    check("Codex uses CODEX_HOME", hooks.target("codex") == os.path.join(tmp, "custom-codex", "hooks.json"))
+    original = {"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "echo mine"}]}]}}
+    put("codex", original)
+    hooks.install("codex")
+    hooks.install("codex")
+    data = load("codex")
+    check("Codex installs each event once", hooks.status("codex")["current"]
+          and len(data["hooks"]["Stop"]) == 2 and len(data["hooks"]["PermissionRequest"]) == 1, data)
+    data["hooks"]["Stop"][1]["hooks"][0]["async"] = True
+    put("codex", data)
+    check("Codex background completion hook needs refresh", not hooks.status("codex")["current"])
+    hooks.install("codex")
+    check("Codex refresh waits for the completion alert", hooks.status("codex")["current"]
+          and load("codex")["hooks"]["Stop"][1]["hooks"][0]["async"] is False)
+    hooks.remove("codex")
+    check("Codex removal preserves other hooks", load("codex") == original)
+
+for name, active, expected_kind in (("PermissionRequest", False, "ask"), ("Stop", False, "done"),
+                                    ("Stop", True, None), ("SubagentStop", False, None)):
+    payload = json.dumps({"hook_event_name": name, "stop_hook_active": active, "cwd": "/private/project",
+                          "last_assistant_message": "private reply", "tool_input": {"command": "private command"}})
+    with (patch.object(sys, "argv", ["attention.py", "codex"]),
+          patch.object(sys, "stdin", StringIO(payload)),
+          patch.object(sys, "stdout", new_callable=StringIO) as output,
+          patch.object(attention.urllib.request, "urlopen") as send):
+        attention.main()
+    check(f"Codex {name} active={active} returns no decision", json.loads(output.getvalue()) == {})
+    if expected_kind is None:
+        check(f"Codex {name} active={active} sends no alert", not send.called)
+    else:
+        body = json.loads(send.call_args.args[0].data)
+        check(f"Codex {name} sends a generic alert", body == {
+            "source": "Codex", "kind": expected_kind, "project": "",
+            "text": "needs your approval" if name == "PermissionRequest" else "finished, waiting for you",
+        }, body)
+
+if os.name == "nt":
+    folder = os.path.join(tmp, "Chip test")
+    os.makedirs(folder)
+    script = shutil.copyfile(hooks.ATTENTION, os.path.join(folder, "attention.py"))
+    with patch.object(hooks, "ATTENTION", script), patch.object(hooks, "_short", side_effect=lambda path: path):
+        result = hooks.proc.complete(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", hooks.command("codex")],
+                                     input="{}", timeout=10)
+    check("Codex runs from a Windows path with spaces", result.returncode == 0 and result.stdout.strip() == "{}", result.stderr)
 
 # the user's existing hooks (copied from their real files): recognised, left as they are
 old = "python3 -I /home/aman/deskbuddy/laptop/attention.py claude-code"
