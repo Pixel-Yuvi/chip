@@ -2,6 +2,7 @@
 """Tells the desk buddy that an AI agent needs you: the phone's torch blinks and Chip says who.
 
 Agent hooks run it with the hook's JSON on stdin:
+    attention.py codex          (Codex: PermissionRequest and Stop hooks, ~/.codex/hooks.json)
     attention.py claude-code    (Claude Code: Notification and Stop hooks, ~/.claude/settings.json)
     attention.py gemini         (Gemini CLI: Notification and AfterAgent hooks, ~/.gemini/settings.json)
 Only the event type, the alert's short message and the project folder's name are passed on, never prompts
@@ -18,6 +19,12 @@ BRIDGE = "http://127.0.0.1:8765/attention"
 def event(source, hook):
     """(name, kind, text) for a hook's input, or None if it isn't worth a blink."""
     name = hook.get("hook_event_name", "")
+    if source == "codex":
+        if name == "PermissionRequest":
+            return "Codex", "ask", "needs your approval"
+        if name == "Stop" and not hook.get("stop_hook_active"):
+            return "Codex", "done", "finished, waiting for you"
+        return None
     message = str(hook.get("message") or "").strip()
     if source == "claude-code":
         if name == "Stop":
@@ -37,8 +44,8 @@ def event(source, hook):
 
 def main():
     source = sys.argv[1] if len(sys.argv) > 1 else ""
-    if source == "gemini":
-        print("{}")  # Gemini CLI reads hook output as JSON
+    if source in ("codex", "gemini"):
+        print("{}")  # No hook decision or model context
     try:
         hook = json.load(sys.stdin)
         found = event(source, hook)
@@ -47,7 +54,7 @@ def main():
     if not found:
         return
     name, kind, text = found
-    project = os.path.basename(os.path.normpath(str(hook.get("cwd") or "")))
+    project = "" if source == "codex" else os.path.basename(os.path.normpath(str(hook.get("cwd") or "")))
     body = json.dumps({"source": name, "kind": kind, "text": text[:120], "project": project}).encode()
     try:
         urllib.request.urlopen(urllib.request.Request(BRIDGE, data=body, method="POST"), timeout=2).close()

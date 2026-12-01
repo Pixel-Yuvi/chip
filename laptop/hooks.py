@@ -1,15 +1,17 @@
-"""The dashboard's "AI agents" card: puts Chip's attention hook into Claude Code, Gemini CLI and opencode, and takes it out.
+"""The dashboard's "AI agents" card installs and removes Chip's hooks.
 
-Claude Code: ~/.claude/settings.json (hooks Notification, Stop). Gemini CLI: ~/.gemini/settings.json (hooks
-Notification, AfterAgent). opencode: the plugin file ~/.config/opencode/plugin/deskbuddy-attention.js.
-Each hook runs `<python> -I <repo>/laptop/attention.py claude-code|gemini`.
+Codex: hooks.json under CODEX_HOME or ~/.codex (PermissionRequest, Stop).
+Claude Code: ~/.claude/settings.json (Notification, Stop).
+Gemini CLI: ~/.gemini/settings.json (Notification, AfterAgent).
+opencode: ~/.config/opencode/plugin/deskbuddy-attention.js.
 
 Edits keep everything else in the file, back it up once to <file>.chip-bak, are idempotent, and recognise any
-existing Chip hook (a command naming attention.py with claude-code/gemini, whatever python or folder it uses).
+existing Chip hook (a command naming attention.py with the agent id, whatever python or folder it uses).
 Remove takes out only Chip's entries. A file that isn't valid JSON is never touched. HOME is read on every call, so a
 test can point it at a temp folder."""
 import json
 import os
+import shlex
 import shutil
 import sys
 
@@ -38,6 +40,7 @@ export const DeskbuddyAttention = async ({ directory }) => {
 
 # agent id -> label, file under HOME, hook events
 AGENTS = {
+    "codex": {"label": "Codex", "file": (".codex", "hooks.json"), "events": ("PermissionRequest", "Stop"), "exe": "codex"},
     "claude-code": {"label": "Claude Code", "file": (".claude", "settings.json"), "events": ("Notification", "Stop"), "exe": "claude"},
     "gemini": {"label": "Gemini CLI", "file": (".gemini", "settings.json"), "events": ("Notification", "AfterAgent"), "exe": "gemini"},
     "opencode": {"label": "opencode", "file": (".config", "opencode", "plugin", PLUGIN_NAME), "events": (), "exe": "opencode"},
@@ -53,6 +56,8 @@ def home():
 
 
 def target(agent):
+    if agent == "codex" and os.environ.get("CODEX_HOME"):
+        return os.path.join(os.environ["CODEX_HOME"], "hooks.json")
     return os.path.join(home(), *AGENTS[agent]["file"])
 
 
@@ -87,6 +92,12 @@ def command(agent):
     parts = [python_exe(), ATTENTION]
     if os.name == "nt":
         parts = [_short(p).replace("\\", "/") for p in parts]
+        if agent == "codex":
+            # Codex runs hooks in PowerShell on Windows. A quoted executable needs the call operator.
+            exe, script = ("'" + p.replace("'", "''") + "'" for p in parts)
+            return f"& {exe} -I {script} codex"
+    elif agent == "codex":
+        return f"{shlex.quote(parts[0])} -I {shlex.quote(parts[1])} codex"
     parts = [f'"{p}"' if " " in p else p for p in parts]
     return f"{parts[0]} -I {parts[1]} {agent}"
 
@@ -148,13 +159,14 @@ def _chip_entries(groups, agent):
     return out
 
 
-def _new_entry(agent):
+def _new_entry(agent, event):
     cmd = command(agent)
     if agent == "gemini":
         return {"matcher": "*", "hooks": [{"name": "deskbuddy-torch", "type": "command", "command": cmd,
                                            "description": "Blink the desk buddy phone's torch when Gemini needs you",
                                            "timeout": 5000}]}
-    return {"hooks": [{"type": "command", "command": cmd, "timeout": 5, "async": True}]}
+    return {"hooks": [{"type": "command", "command": cmd, "timeout": 5,
+                       "async": agent != "codex" or event != "Stop"}]}
 
 
 def on_laptop(agent):
@@ -184,8 +196,12 @@ def status(agent):
         found = [_chip_entries(hooks.get(ev), agent) for ev in spec["events"]]
         info["installed"] = all(found)
         info["current"] = info["installed"] and all(h.get("command") == command(agent) for hs in found for h in hs)
+        if agent == "codex" and info["current"]:
+            info["current"] = all(h.get("async") is not True for h in _chip_entries(hooks.get("Stop"), agent))
         if any(found) and not info["installed"]:
             info["note"] = "Only some of the hooks are there; Install adds the rest"
+        elif agent == "codex" and info["installed"]:
+            info["note"] = "Review and trust both hooks in Codex Settings → Hooks (CLI: /hooks)"
     except HookError as e:
         info["note"] = str(e)
     return info
@@ -218,8 +234,10 @@ def install(agent):
         if mine:
             for h in mine:
                 h["command"] = cmd  # refresh a moved repo/python; the rest of the entry stays as the user has it
+                if agent == "codex" and ev == "Stop" and h.get("async") is True:
+                    h["async"] = False  # codex exec can shut down before its background hook sends the alert
         else:
-            groups.append(_new_entry(agent))
+            groups.append(_new_entry(agent, ev))
     _write(path, data)
     return status(agent)
 
@@ -268,7 +286,8 @@ def test(agent):
     """Runs the hook exactly as the agent would (same command, a sample event on stdin, no shell): the bridge shows an alert."""
     if agent == "opencode":
         raise HookError("opencode's plugin runs inside opencode; start opencode and let it ask for permission")
-    sample = {"hook_event_name": "Notification", "message": "Chip test", "cwd": os.getcwd()}
+    event_name = "PermissionRequest" if agent == "codex" else "Notification"
+    sample = {"hook_event_name": event_name, "message": "Chip test", "cwd": os.getcwd()}
     argv = [python_exe(), "-I", "-X", "utf8", ATTENTION, agent]
     try:
         r = proc.complete(argv, timeout=10, input=json.dumps(sample))

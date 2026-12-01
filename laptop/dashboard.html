@@ -796,7 +796,7 @@ ul.perms { margin: 0; padding-left: 20px; color: var(--soft); font-size: 13.5px;
     { id: "attention", nav: "Alerts", title: "Attention", desc: "When an AI agent or an app needs you, Chip blinks the phone's torch, plays a sound, or both, and says who.", groups: [
       { rows: [big("torch", "Attention alerts", "Only the app's name is kept, never what the notification says")] },
       { title: "What counts", needs: "torch", blocked: turnOn("Attention alerts"), rows: [
-        sw("torchAsk", "AI agent asks for permission or input", "Claude Code, Gemini CLI or opencode waiting on a question"),
+        sw("torchAsk", "AI agent asks for permission or input", "Codex, Claude Code, Gemini CLI or opencode waiting for you"),
         sw("torchDone", "AI agent finished and waiting for you", "An agent's turn has ended"),
         sw("torchApps", "AI app notifications", "Claude, ChatGPT, Antigravity, and AI sites open in the browser"),
         sw("notifyAllApps", "All other apps' notifications", "Every desktop notification on this PC. Fine-tune each app on the Apps page"),
@@ -819,10 +819,10 @@ ul.perms { margin: 0; padding-left: 20px; color: var(--soft); font-size: 13.5px;
       { title: "Try it", needs: "torch", blocked: turnOn("Attention alerts"), rows: [raw(ATTN_TRY)] },
     ] },
     { id: "agents", nav: "Alerts", title: "AI agents",
-      desc: "Pick which AI agents alert you: press Install on each one you want, Remove to stop. Chip adds only its own lines to the agent's settings (backed up once to settings.json.chip-bak).", groups: [
+      desc: "Press Install for each agent you want to hear from. Chip backs up existing settings files once with the .chip-bak suffix. Press Remove to turn off an agent's Chip hooks.", groups: [
       { title: "Agents on this laptop", rows: [{ raw: `<div class="applist flush" id="agents"><div class="none">Loading…</div></div>` +
         `<div class="acts"><button class="chip" id="agents-rescan">Look again</button></div>` +
-        `<p class="hint">Just installed an agent? Press <b>Look again</b> (this list also refreshes when you come back to this tab), then Install. Restart the agent afterwards so it picks the hook up.</p>` }] },
+        `<p class="hint">Just installed an agent? Press <b>Look again</b>, then <b>Install</b>. Restart the agent to load its hooks. In Codex, review and trust both Chip hooks in <b>Settings → Hooks</b> or <code>/hooks</code> in the CLI.</p>` }] },
     ] },
     { id: "apps", nav: "Alerts", title: "Apps",
       desc: "Pick how each app gets your attention. Default follows the Attention page; choosing torch or sound for an app turns it on even when “All other apps” is off.", groups: [
@@ -908,7 +908,7 @@ ul.perms { margin: 0; padding-left: 20px; color: var(--soft); font-size: 13.5px;
         raw(TS("The dashboard doesn't open at 127.0.0.1:8765", "Page not found or connection refused", `The bridge isn't running. Linux: <code>systemctl --user restart deskbuddy-bridge</code>. Windows or macOS: rerun <code>laptop/install.py</code> (it restarts within 5 seconds on its own).`)),
         raw(TS("A feature is greyed out with \u201cLinux only for now\u201d", "Setting disabled", `That feature isn't available on your operating system yet. See the “What works where” table in the README.`)),
         raw(TS("Eyes don't follow the mouse (Linux)", "Eyes look straight ahead", `Log out and back in once after installing the GNOME extension. <code>doctor.py</code> tells you if the extension is off.`)),
-        raw(TS("AI agents card can't add Chip's hook", "Claude Code, Gemini CLI or opencode shows an error", `Chip edits only its own lines in the agent's settings.json (backed up once as <code>.chip-bak</code>). Check the file is valid JSON and writable, then press Install again.`)),
+        raw(TS("AI agents card can't add Chip's hook", "An agent shows an installation error", `Check that the settings file listed on the AI agents card is writable and contains valid JSON, then press Install again. For Codex, open Settings → Hooks (or type <code>/hooks</code> in the CLI) and trust Chip's hooks after installing.`)),
         raw(TS("An app never shows up under Apps", "List is empty", `Apps appear here only after they send a notification. Chip keeps only the app's name, never the content.`)),
         raw(TS("My skin is rejected", "The upload or check fails", `The Skins page lists each problem with its path and fix. Correct it and upload again. Nothing is installed until the check passes.`)),
         raw(TS("Something else is wrong", "No error on screen", `Press <b>Doctor</b> on the Connections page, or run <code>python3 -I laptop/doctor.py</code>. It checks the laptop, the Wi-Fi link and Termux, and prints a fix next to every failed check.`)),

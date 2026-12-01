@@ -142,7 +142,7 @@ every laptop. The differences are in what the laptop can report or do:
 | Dictation engine: cloud | ✅ | ✅ | ✅ |
 | Dictation engine: laptop (offline whisper.cpp) | ✅ | ✅ `Install Chip.cmd --stt` downloads it | ✅ `install.py --stt` (Homebrew) |
 | Knows when you're idle or the screen is locked | ✅ | ✅ (Windows 10 lock screen proven) | 🧪 |
-| AI-agent alerts (Claude Code, Gemini CLI, opencode) | ✅ | ✅ (Claude Code hooks tested from cmd, PowerShell and Git Bash) | 🧪 |
+| AI-agent alerts (Codex, Claude Code, Gemini CLI, opencode) | ✅ | ✅ (Claude Code hooks tested from cmd, PowerShell and Git Bash) | 🧪 |
 | Alerts for other apps' notifications | ✅ | ❌ | ❌ |
 | Music card: now playing, play/pause, next | ✅ | ✅ (read from Windows' media sessions) | ❌ |
 | Volume control | ✅ | ❌ | ❌ |
@@ -423,6 +423,21 @@ CHIP_FAKE_CAPS=gpu=0,media=0 python3 -I laptop/selftest.py   # pretend a feature
 Preview the phone page without a phone (bridge running):
 `http://127.0.0.1:8765/preview/index.html?screen=0&typing` — also `mood=focus`, `&accent=sage`, `&music`,
 `&eyes=toon`, `&skin=<id>`, `&screen=1..3`.
+
+## Codex alerts
+
+Codex alerts are available in Chip 1.3.5 and later. They’re opt-in on both fresh installs and upgrades.
+Chip can blink the phone’s torch, play a sound, or both when a local Codex turn finishes or asks for tool approval.
+
+1. Connect your phone to Chip and open **Alerts → AI agents** in the laptop dashboard.
+2. Find **Codex** and click **Install**. If it already has an older Chip hook, click **Refresh**.
+3. In Codex desktop open **Settings → Hooks**, or enter `/hooks` in the CLI. Review and trust Chip’s
+   **PermissionRequest** and **Stop** hooks. If you don’t see them, reopen Codex.
+4. Send Codex a short prompt and let it finish. You can also click **Test** in the Chip dashboard to check
+   the phone alert independently.
+
+Set sound and torch behavior under **Alerts → Attention**. To disable Codex alerts, click **Remove** in the
+**AI agents** card. Chip’s Codex hooks send a generic alert without chat text or tool details.
 
 ## Updating
 
