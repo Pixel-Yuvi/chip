@@ -71,14 +71,14 @@
     <th width="50%" align="center">Eyes follow the cursor</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/img/chip-dictation.gif" alt="Holding two fingers on Chip to dictate a sentence that appears in the laptop's text editor"></td>
+    <td align="center"><img src="docs/img/chip-dictation.gif" alt="After a two-finger hold on Chip, the dictated sentence is typed into the laptop's text editor, shown in slow motion"></td>
     <td align="center"><img src="docs/img/chip-cursor-follow.gif" alt="Chip's eyes track the mouse pointer as it moves across two screens"></td>
   </tr>
 </table>
 
 <p align="center"><b>Laptop dashboard</b><br>Adjust Chip’s settings from your browser.</p>
 
-<p align="center"><img src="docs/img/dashboard.png" width="85%" alt="The Chip dashboard with the Appearance page open, showing accent controls and eye-style previews"></p>
+<p align="center"><img src="docs/img/dashboard.png" width="85%" alt="The Chip dashboard in light mode, showing accent controls and eye-style previews on the Appearance page"></p>
 
 ## What works where
 
