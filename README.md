@@ -25,6 +25,10 @@
   <img src="docs/img/chip-tabs.gif" width="80%" alt="Chip types, bobs to music, and types with headphones, then shows the animated LED visualizer, clock, laptop stats, and Pomodoro timer">
 </p>
 
+<p align="center">
+  Like Chip? <a href="https://github.com/Shriaman2005/deskbuddy"><strong>Give it a ⭐</strong></a> to support the project.
+</p>
+
 <p align="center"><b>Pick any accent colour & eye styles: Toon and Button. </b></p>
 <p align="center">
   <img src="docs/img/accent-violet.png" width="24%" alt="Chip in violet">
@@ -76,17 +80,13 @@
   </tr>
 </table>
 
-<p align="center"><b>Laptop dashboard</b><br>Adjust Chip’s settings from your browser.</p>
+<p align="center"><b>Laptop dashboard</b></p>
 
 <p align="center"><img src="docs/img/dashboard.png" width="85%" alt="The Chip dashboard in light mode, showing accent controls and eye-style previews on the Appearance page"></p>
 
 ## What works where
 
-> **Status: beta.** Linux (GNOME) is the main platform and has every feature. Windows 10 is tested end to end on a
-> real PC with a real phone (Windows 11 has the same code but no test yet). macOS support is written but not finished.
-
-Everything on the phone itself (face, reactions, clock, weather, timers, skins, sounds, torch) works the same with
-every laptop. The differences are in what the laptop can report or do:
+✅ works · ⚠️ works with an extra step · 🧪 written, not proven yet · ❌ not yet (the dashboard greys it out and says so)
 
 | Feature | Linux (GNOME) | Windows 10/11 | macOS 14+ |
 |---|:---:|:---:|:---:|
@@ -112,11 +112,6 @@ every laptop. The differences are in what the laptop can report or do:
 | Eyes follow the mouse pointer | ✅ (GNOME extension) | ❌ | ❌ |
 | "Only connect on my home Wi-Fi" | ✅ | ✅ | ⚠️ macOS may hide the Wi-Fi name |
 | Custom skins | ✅ | ✅ (needs Node.js) | ✅ (needs Node.js) |
-
-✅ works · ⚠️ works with an extra step · 🧪 written, not proven yet · ❌ not yet (the dashboard greys it out and says so)
-
-Linux was built and tested on Ubuntu with GNOME on Wayland. Other desktops will get the basics (stats, link, phone
-features), but idle/lock, media, notifications, typing and eye tracking use GNOME's D-Bus APIs.
 
 ## Installation
 
@@ -182,8 +177,6 @@ Logs are in `%USERPROFILE%\.local\share\deskbuddy\bridge.log`.
 (non-admin) account, Python 3.14 and 3.15, Microsoft Edge, a phone running Termux with OpenSSH 10.6; reboot and sign-in,
 a killed bridge (back in about 8 s), pairing, auto-deploy, typing along, music, skins and dictation. CI also runs
 Windows Server's `windows-latest` on every push.
-**Not tested yet:** Windows 11, a laptop (battery, Wi-Fi name, sleep and resume), a Chip folder on a drive without 8.3
-short names, the phone's own (offline) dictation engine, and the music card on the phone with real music.
 
 Known limits on Windows:
 - Dictation can't type into a window that runs **as administrator** (Windows blocks this). Chip answers "The window in
