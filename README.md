@@ -6,13 +6,7 @@
 </p>
 
 <p align="center">
-  <strong>Turn your Android 7+ phone into a pixel-art desk buddy.</strong><br>
-  Chip types along with you, turns voice dictation into text, and alerts you when an AI coding agent needs attention.
-</p>
-
-<p align="center">
-  See your PC stats and what’s playing, watch Chip put on headphones, or start a Pomodoro session or countdown.<br>
-  Give Chip a look of its own with custom skins.
+  Turn an Android 7+ phone into a pixel-art desk buddy with touch reactions, cursor-following eyes, typing animations, voice dictation, sound and torch alerts for apps and AI agents, clock and weather, laptop stats, music controls and visualizers, animated headphones, Pomodoro, countdown and stopwatch timers, and custom colours, eye styles and skins.
 </p>
 
 <p align="center">
@@ -23,44 +17,23 @@
 <p align="center">
   <a href="https://github.com/Shriaman2005/deskbuddy/archive/refs/heads/main.zip">Download ZIP</a> ·
   <a href="#installation"><strong>Install Chip</strong></a> ·
-  <a href="#feature-gallery">Gallery</a> ·
+  <a href="https://youtu.be/3re3coZKLrU">Watch the demo</a> ·
   <a href="#what-works-where">Platform comparison</a>
 </p>
 
-<details>
-<summary><strong>Contents</strong></summary>
-
-| | Jump to |
-| --- | --- |
-| **Explore Chip** | [Gallery](#feature-gallery) · [What works where](#what-works-where) |
-| **Setup** | [Installation](#installation) · [Linux](#linux-gnome) · [Windows](#windows-1011) · [macOS](#macos-experimental) · [Pair the phone](#2-set-up-the-phone) · [Uninstall](#uninstall) |
-| **Support** | [Connections and reboots](#connections-and-reboots) · [Privacy and security](#privacy-and-security) · [Troubleshooting](#troubleshooting) · [Useful commands](#useful-commands) |
-| **Project** | [Updating](#updating) · [For developers](#for-developers) · [Credits and license](#credits-and-license) |
-
-</details>
-
-<h2 align="center">Feature Gallery</h2>
-
 <p align="center">
-  <img src="docs/img/chip-face.gif" width="80%" alt="Chip waking up, smiling, getting heart eyes and being petted">
+  <img src="docs/img/chip-tabs.gif" width="80%" alt="Chip types, bobs to music, and types with headphones, then shows the animated LED visualizer, clock, laptop stats, and Pomodoro timer">
 </p>
 
-<p align="center"><b>Pick any accent colour</b> and Chip's whole look follows it:</p>
+<p align="center"><b>Pick any accent colour & eye styles: Toon and Button. </b></p>
 <p align="center">
-  <img src="docs/img/accent-cyan.png" width="24%" alt="Chip in cyan">
-  <img src="docs/img/accent-terracotta.png" width="24%" alt="Chip in terracotta">
   <img src="docs/img/accent-violet.png" width="24%" alt="Chip in violet">
   <img src="docs/img/accent-rose.png" width="24%" alt="Chip in rose">
+  <img src="docs/img/eyes-toon.png" width="24%" alt="Toon eyes in violet">
+  <img src="docs/img/eyes-button.png" width="24%" alt="Button eyes in rose">
 </p>
 
-<p align="center"><b>Three eye styles:</b> Classic (above), Toon and Button.</p>
-
-<p align="center">
-  <img src="docs/img/eyes-toon.png" width="49%" alt="Toon eyes in violet">
-  <img src="docs/img/eyes-button.png" width="49%" alt="Button eyes in rose">
-</p>
-
-<p align="center"><b>Custom skins</b><br>Fan-made examples created with an AI chatbot. <a href="https://drive.google.com/drive/folders/1_VOiW8M_9Lz_kZR_Q8r-gX8wkcXqCck5?usp=sharing">Browse the skin folders on Google Drive</a>.</p>
+<p align="center"><b>Custom skins</b><br>Create skin for any Character<a href="https://drive.google.com/drive/folders/1_VOiW8M_9Lz_kZR_Q8r-gX8wkcXqCck5?usp=sharing"> (skin folders)</a>.</p>
 
 <p align="center">
   <img src="docs/img/skin-knight.png" width="32%" alt="A dark knight skin">
@@ -70,12 +43,12 @@
 
 <table align="center">
   <tr>
-    <th width="50%" align="center">Typing along / focus mode</th>
-    <th width="50%" align="center">Music visualizer</th>
+    <th width="50%" align="center">Typing along</th>
+    <th width="50%" align="center">Headphones while music plays</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/img/chip-typing.gif" alt="Chip typing along on its own laptop"></td>
-    <td align="center"><img src="docs/img/visualizer.png" alt="Neon music visualizer"></td>
+    <td align="center"><img src="docs/img/chip-typing.gif" alt="Six anime and superhero skins take turns typing on Chip's laptop"></td>
+    <td align="center"><img src="docs/img/chip-headphones.gif" alt="Six anime and superhero skins take turns wearing headphones and bobbing to music"></td>
   </tr>
   <tr>
     <th width="50%" align="center">Clock &amp; weather</th>
@@ -87,38 +60,25 @@
   </tr>
   <tr>
     <th width="50%" align="center">Pomodoro timer</th>
-    <th width="50%" align="center">Headphones while music plays</th>
+    <th width="50%" align="center">Music visualizer</th>
   </tr>
   <tr>
     <td align="center"><img src="docs/img/timer.png" alt="Pomodoro timer screen"></td>
-    <td align="center"><img src="docs/img/headphones.png" alt="Chip wearing headphones while music plays"></td>
+    <td align="center"><img src="docs/img/chip-visualizer.gif" alt="Chip's music visualizer cycles through Bars, Mirror, Radial, Neon, Waves, LED, and Silk"></td>
+  </tr>
+  <tr>
+    <th width="50%" align="center">Voice dictation</th>
+    <th width="50%" align="center">Eyes follow the cursor</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/img/chip-dictation.gif" alt="Holding two fingers on Chip to dictate a sentence that appears in the laptop's text editor"></td>
+    <td align="center"><img src="docs/img/chip-cursor-follow.gif" alt="Chip's eyes track the mouse pointer as it moves across two screens"></td>
   </tr>
 </table>
 
-<details>
-<summary>See all seven visualizer styles</summary>
-
-<p align="center">Tap the visualizer to switch between bars, mirror, radial, neon, waves, LED and silk.</p>
-
-<p align="center">
-  <img src="docs/img/viz-bars.png" width="49%" alt="Bars visualizer">
-  <img src="docs/img/viz-mirror.png" width="49%" alt="Mirror visualizer">
-</p>
-<p align="center">
-  <img src="docs/img/viz-radial.png" width="49%" alt="Radial visualizer with Chip in the middle">
-  <img src="docs/img/visualizer.png" width="49%" alt="Neon visualizer">
-</p>
-<p align="center">
-  <img src="docs/img/viz-waves.png" width="32%" alt="Waves visualizer">
-  <img src="docs/img/viz-led.png" width="32%" alt="LED visualizer">
-  <img src="docs/img/viz-silk.png" width="32%" alt="Silk visualizer">
-</p>
-
-</details>
-
 <p align="center"><b>Laptop dashboard</b><br>Adjust Chip’s settings from your browser.</p>
 
-<p align="center"><img src="docs/img/dashboard.png" width="85%" alt="The Chip dashboard on the laptop"></p>
+<p align="center"><img src="docs/img/dashboard.png" width="85%" alt="The Chip dashboard with the Appearance page open, showing accent controls and eye-style previews"></p>
 
 ## What works where
 
