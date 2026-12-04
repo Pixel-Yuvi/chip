@@ -37,7 +37,13 @@
   <img src="docs/img/eyes-button.png" width="24%" alt="Button eyes in rose">
 </p>
 
-<p align="center"><b>Custom skins</b><br>Create skin for any Character<a href="https://drive.google.com/drive/folders/1_VOiW8M_9Lz_kZR_Q8r-gX8wkcXqCck5?usp=sharing"> (skin folders)</a>.</p>
+<p align="center"><b>Custom skins</b><br>Create a skin for any character. <a href="https://drive.google.com/drive/folders/1_VOiW8M_9Lz_kZR_Q8r-gX8wkcXqCck5?usp=sharing">Try out the skins</a>.</p>
+
+<p align="center">
+  <img src="docs/img/skin-codex.png" width="32%" alt="Codex skin">
+  <img src="docs/img/skin-clawd.png" width="32%" alt="Clawd skin">
+  <img src="docs/img/skin-openclaw.png" width="32%" alt="OpenClaw skin">
+</p>
 
 <p align="center">
   <img src="docs/img/skin-knight.png" width="32%" alt="A dark knight skin">
@@ -51,8 +57,8 @@
     <th width="50%" align="center">Headphones while music plays</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/img/chip-typing.gif" alt="Six anime and superhero skins take turns typing on Chip's laptop"></td>
-    <td align="center"><img src="docs/img/chip-headphones.gif" alt="Six anime and superhero skins take turns wearing headphones and bobbing to music"></td>
+    <td align="center"><img src="docs/img/chip-typing.gif" alt="Nine skins, including Codex, Clawd, and OpenClaw, take turns typing on Chip's laptop"></td>
+    <td align="center"><img src="docs/img/chip-headphones.gif" alt="Nine skins, including Codex, Clawd, and OpenClaw, take turns bobbing to music with headphones on"></td>
   </tr>
   <tr>
     <th width="50%" align="center">Clock &amp; weather</th>
