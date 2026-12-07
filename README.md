@@ -106,15 +106,17 @@ Either way, the token in the path is the whole authorisation — keep it on your
 
 ## Build from source
 
-**Android** — needs JDK 17 and the Android SDK (platform 34, build-tools 34.0.0):
+**Android** — needs JDK 17 and the Android SDK (platform 34, build-tools 34.0.0), with Gradle able to find it
+through `ANDROID_HOME` (or an `android/local.properties` holding `sdk.dir=`):
 
 ```shell
 cd android
 ./gradlew assembleDebug
 ```
 
-The APK lands in `android/app/build/outputs/apk/debug/app-debug.apk`; `VERSION` at the repo root sets the app's
-version name. The face page is copied from `phone/www` into `assets/www` by a Gradle task at build time.
+The APK lands in `android/app/build/outputs/apk/debug/app-debug.apk`, and the same run refreshes
+`android/Chip-1.3.6-debug.apk` — the file the releases ship. `VERSION` at the repo root sets the app's version
+name, and the face page is copied from `phone/www` into `assets/www` by a Gradle task at build time.
 
 **Windows companion** — needs the .NET 8 SDK:
 

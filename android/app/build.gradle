@@ -52,3 +52,21 @@ def syncWww = tasks.register('syncWww', Copy) {
 }
 
 tasks.named('preBuild').configure { dependsOn syncWww }
+
+// `./gradlew assembleDebug` also refreshes the versioned APK this folder ships, so the copy people
+// download can never drift from the source. One incremental run writes both.
+def stageDebugApk = tasks.register('stageDebugApk') {
+    // the destination is the project folder itself, which Gradle refuses to fingerprint
+    doNotTrackState('copies one APK into the android/ folder')
+    def built = layout.buildDirectory.file('outputs/apk/debug/app-debug.apk')
+    def dest = new File(rootProject.projectDir, "Chip-${chipVersion}-debug.apk")
+    doLast {
+        def apk = built.get().asFile
+        if (!apk.isFile()) throw new GradleException("no APK at $apk")
+        dest.bytes = apk.bytes
+        println "staged ${dest.name} (${apk.length()} bytes)"
+    }
+}
+
+// assembleDebug is registered by AGP after this script runs, so match it lazily.
+tasks.matching { it.name == 'assembleDebug' }.configureEach { finalizedBy stageDebugApk }

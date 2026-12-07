@@ -20,15 +20,18 @@ The app bundles the same `phone/www` face page upstream ships (copied in at buil
 
 ## Build
 
-Needs JDK 17 and the Android SDK (platform 34, build-tools 34.0.0).
+Needs JDK 17 and the Android SDK (platform 34, build-tools 34.0.0), and Gradle has to find the SDK: set
+`ANDROID_HOME`, or put `sdk.dir=` in `android/local.properties` (git-ignored, because the path is per machine).
+Nothing else is needed — the wrapper, the face page and the icons all come from the clone.
 
 ```shell
 cd android
 ./gradlew assembleDebug
 ```
 
-The APK lands in `app/build/outputs/apk/debug/app-debug.apk`, and `Chip-<version>-debug.apk` in this folder is
-the same file copied out for convenience. `VERSION` at the repo root sets the app's version name.
+The APK lands in `app/build/outputs/apk/debug/app-debug.apk`, and the same build also refreshes
+`Chip-<version>-debug.apk` in this folder — the file the releases ship — so the two cannot drift. `VERSION` at the
+repo root sets the app's version name.
 
 ## Install on the phone
 

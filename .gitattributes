@@ -1,2 +1,7 @@
 # cmd.exe misreads labels and gotos in LF-only batch files: keep them CRLF in every checkout and in GitHub's ZIP
 *.cmd text eol=crlf
+
+# The Gradle wrapper is run by /bin/sh on Linux and macOS (and by CI), so its shebang must stay LF;
+# the .bat stays CRLF for Windows. gradlew is also committed executable (100755).
+/android/gradlew text eol=lf
+/android/gradlew.bat text eol=crlf
