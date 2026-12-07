@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+def chipVersion = rootProject.file('../VERSION').text.trim()
+def wwwSource = rootProject.file('../phone/www')
+
+android {
+    namespace 'com.deskbuddy.chip'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.deskbuddy.chip'
+        minSdk 24
+        targetSdk 34
+        // 1.3.6 -> 10306, so a new upstream VERSION bumps the code with it
+        versionName chipVersion
+        versionCode chipVersion.tokenize('.').collect { it.padLeft(2, '0') }.join('').take(9).toInteger()
+    }
+
+    buildTypes {
+        debug {
+            // the deliverable is a sideloadable debug APK; nothing here is signed for a store
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs = ['src/main/assets', "$buildDir/generated/assets"]
+        }
+    }
+}
+
+// The face page stays upstream's: copy phone/www in at build time instead of forking it.
+def syncWww = tasks.register('syncWww', Copy) {
+    def out = new File(buildDir, 'generated/assets/www')
+    inputs.dir(wwwSource)
+    outputs.dir(out)
+    doFirst { delete out }
+    from(wwwSource) {
+        into 'www'
+    }
+    into new File(buildDir, 'generated/assets')
+}
+
+tasks.named('preBuild').configure { dependsOn syncWww }
