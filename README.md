@@ -1,455 +1,174 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="laptop/logo/chip-dark.png">
-    <img src="laptop/logo/chip-light.png" width="160" alt="Chip logo">
-  </picture>
+  <img src="docs/img/app-icon.png" width="104" alt="Chip's app icon: pixel eyes on a laptop, with CHIP underneath">
+</p>
+
+<h1 align="center">Chip</h1>
+
+<p align="center">
+  <b>A pixel-art desk buddy for your phone.</b><br>
+  Chip's face as a real Android app — no Termux, no Termux:API, no kiFOSSk, no browser "Install app" step —<br>
+  with a Windows companion that links the phone to your laptop.
 </p>
 
 <p align="center">
-  Turn an Android 7+ phone into a pixel-art desk buddy with touch reactions, cursor-following eyes, typing animations, voice dictation, sound and torch alerts for apps and AI agents, clock and weather, laptop stats, music controls and visualizers, animated headphones, Pomodoro, countdown and stopwatch timers, and custom colours, eye styles and skins.
+  <a href="android/Chip-1.3.6-debug.apk"><b>⬇ Download Chip 1.3.6 (APK)</b></a>
+  &nbsp;·&nbsp;
+  <a href="#install">Install</a>
+  &nbsp;·&nbsp;
+  <a href="#link-it-to-your-laptop">Laptop link</a>
+  &nbsp;·&nbsp;
+  <a href="#build-from-source">Build</a>
+  &nbsp;·&nbsp;
+  <a href="#versions">Versions</a>
 </p>
 
 <p align="center">
-  <a href="#traffic-counters"><img src="https://img.shields.io/badge/Views%20tracked-509-blue" alt="Cumulative repository views since tracking began"></a>
-  <a href="#traffic-counters"><img src="https://img.shields.io/badge/Clones%20tracked-265-blue" alt="Cumulative repository clones since tracking began"></a>
+  <img src="docs/img/app-face.png" width="320" alt="Chip on a phone: glowing cyan pixel eyes and a small mouth on a black screen, above the clock, weather and air-quality pill">
+  <br>
+  <sub>The app on a 390 × 844 phone screen: eyes, the clock/weather pill, and the page dots.</sub>
 </p>
 
-<p align="center">
-  <a href="https://github.com/Shriaman2005/deskbuddy/archive/refs/heads/main.zip">Download ZIP</a> ·
-  <a href="#installation"><strong>Install Chip</strong></a> ·
-  <a href="https://youtu.be/3re3coZKLrU">Watch the demo</a> ·
-  <a href="#what-works-where">Platform comparison</a>
-</p>
+## What it is
 
-<p align="center">
-  <img src="docs/img/chip-tabs.gif" width="80%" alt="Chip types, bobs to music, and types with headphones, then shows the animated LED visualizer, clock, laptop stats, and Pomodoro timer">
-</p>
+Chip is the face from [DeskBuddy](https://github.com/Shriaman2005/deskbuddy) — the pixel-art buddy with
+blinking eyes, a clock, laptop stats, music controls, timers and alerts. Upstream, getting it onto a phone takes
+kiFOSSk as a kiosk browser plus Termux with Termux:API for the things a web page cannot do by itself (torch,
+speech, battery, notifications).
 
-<p align="center">
-  Like Chip? <a href="https://github.com/Shriaman2005/deskbuddy"><strong>Give it a ⭐</strong></a> to support the project.
-</p>
+This repository removes both. It keeps the exact same face page (`phone/www`, copied into the app at build time,
+never forked) and wraps it in a native Android app that answers the same `/api/*` calls in Java. The result is a
+normal APK you install once, and a normal app icon in your launcher.
 
-<p align="center"><b>Pick any accent colour & eye styles: Toon and Button. </b></p>
-<p align="center">
-  <img src="docs/img/accent-violet.png" width="24%" alt="Chip in violet">
-  <img src="docs/img/accent-rose.png" width="24%" alt="Chip in rose">
-  <img src="docs/img/eyes-toon.png" width="24%" alt="Toon eyes in violet">
-  <img src="docs/img/eyes-button.png" width="24%" alt="Button eyes in rose">
-</p>
+- **The face**: glowing pixel eyes that blink, look around and react to taps, on a four-screen swipe deck — face,
+  clock and weather, laptop, timers — with a drawer of apps, toggles and a torch.
+- **Timers**: Pomodoro (with breaks and a daily goal), countdown and stopwatch.
+- **Alerts and speech**: chime, beep, alarm and ping sounds generated from upstream's formulas, torch blinking,
+  spoken reminders, and app-scoped night dimming.
+- **Dictation**: hold the face with two fingers and talk; the words are typed where you ask.
+- **The laptop half**: CPU/RAM/GPU/battery rings, now-playing with media keys, typing along, the audio
+  visualizer, and dictation typed into your laptop — served by upstream's bridge, over your own Wi-Fi.
 
-<p align="center"><b>Custom skins</b><br>Create a skin for any character. <a href="https://drive.google.com/drive/folders/1_VOiW8M_9Lz_kZR_Q8r-gX8wkcXqCck5?usp=sharing">Try out the skins</a>.</p>
+## What's in the repository
 
-<p align="center">
-  <img src="docs/img/skin-codex.png" width="32%" alt="Codex skin">
-  <img src="docs/img/skin-clawd.png" width="32%" alt="Clawd skin">
-  <img src="docs/img/skin-openclaw.png" width="32%" alt="OpenClaw skin">
-</p>
+| Folder | What it is |
+| --- | --- |
+| `android/` | The app: Gradle + Java, `com.deskbuddy.chip` 1.3.6, Android 7+ (`minSdk 24`, `targetSdk 34`). Ships the built `Chip-1.3.6-debug.apk`. |
+| `windows/` | `Chip.exe`: a .NET 8 WPF window that runs and supervises `laptop/bridge.py`, publishes it to your Wi-Fi behind a pairing token, and shows the pairing address as a QR code. |
+| `laptop/`, `phone/` | Upstream DeskBuddy, untouched — so the laptop dashboard's **Update now** keeps working. |
+| `docs/` | Screenshots and images. |
+| `UPSTREAM-README.md` | The original DeskBuddy README, as it was before this packaging. |
 
-<p align="center">
-  <img src="docs/img/skin-knight.png" width="32%" alt="A dark knight skin">
-  <img src="docs/img/skin-mask.png" width="32%" alt="A red masked hero skin">
-  <img src="docs/img/skin-web.png" width="32%" alt="A web-slinger skin">
-</p>
+Nothing in `laptop/` or `phone/` is modified: the app and the companion are additions.
 
-<table align="center">
-  <tr>
-    <th width="50%" align="center">Typing along</th>
-    <th width="50%" align="center">Headphones while music plays</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/img/chip-typing.gif" alt="Nine skins, including Codex, Clawd, and OpenClaw, take turns typing on Chip's laptop"></td>
-    <td align="center"><img src="docs/img/chip-headphones.gif" alt="Nine skins, including Codex, Clawd, and OpenClaw, take turns bobbing to music with headphones on"></td>
-  </tr>
-  <tr>
-    <th width="50%" align="center">Clock &amp; weather</th>
-    <th width="50%" align="center">Laptop stats and music</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/img/clock.png" alt="Clock and weather screen"></td>
-    <td align="center"><img src="docs/img/laptop.png" alt="Laptop stats and music screen"></td>
-  </tr>
-  <tr>
-    <th width="50%" align="center">Pomodoro timer</th>
-    <th width="50%" align="center">Music visualizer</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/img/timer.png" alt="Pomodoro timer screen"></td>
-    <td align="center"><img src="docs/img/chip-visualizer.gif" alt="Chip's music visualizer cycles through Bars, Mirror, Radial, Neon, Waves, LED, and Silk"></td>
-  </tr>
-  <tr>
-    <th width="50%" align="center">Voice dictation</th>
-    <th width="50%" align="center">Eyes follow the cursor</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/img/chip-dictation.gif" alt="After a two-finger hold on Chip, the dictated sentence is typed into the laptop's text editor, shown in slow motion"></td>
-    <td align="center"><img src="docs/img/chip-cursor-follow.gif" alt="Chip's eyes track the mouse pointer as it moves across two screens"></td>
-  </tr>
-</table>
+## Install
 
-<p align="center"><b>Laptop dashboard</b></p>
+1. Download **[`android/Chip-1.3.6-debug.apk`](android/Chip-1.3.6-debug.apk)** (about 300 KB).
+2. Get it onto the phone — USB, a message to yourself, or serve the folder from your laptop
+   (`py -3 -m http.server 8000`, then open `http://<laptop-ip>:8000/` on the phone) — and tap it.
+   Allow "install unknown apps" for whatever you opened it from.
+3. Open **Chip**. It runs fullscreen and keeps the screen on.
 
-<p align="center"><img src="docs/img/dashboard.png" width="85%" alt="The Chip dashboard in light mode, showing accent controls and eye-style previews on the Appearance page"></p>
+The APK is debug-signed, so Play Protect may ask you to confirm the install. First launch asks for a few things,
+each only when needed:
 
-## What works where
+- **Notifications** (Android 13+) — the ongoing notification is how Chip stays alive, and where the laptop
+  address lives.
+- **Location** — only so the Wi-Fi name can be shown on the status card. Deny it and everything else works.
+- **Battery optimisation exemption** — so Android does not suspend Chip while the screen is off.
+- **Microphone** — the first time you hold the face with two fingers, never before.
 
-✅ works · ⚠️ works with an extra step · 🧪 written, not proven yet · ❌ not yet (the dashboard greys it out and says so)
+Optional: make Chip your home app (Settings → Apps → Default apps → Home app) to use it as a launcher, and leave
+it installed for the boot receiver to bring the face back after a restart.
 
-| Feature | Linux (GNOME) | Windows 10/11 | macOS 14+ |
-|---|:---:|:---:|:---:|
-| Wi-Fi link, pairing wizard, auto-reconnect, auto-update of the phone | ✅ | ✅ | 🧪 |
-| Dashboard (all settings) | ✅ | ✅ | 🧪 |
-| Start automatically at login / boot | ✅ systemd (at boot) | ✅ at login | 🧪 LaunchAgent |
-| CPU, RAM, uptime, network | ✅ | ✅ | 🧪 |
-| Laptop battery | ✅ | ✅ (code only: the test PC had no battery) | 🧪 |
-| GPU ring | ✅ (AMD) | ❌ | ❌ |
-| Temperatures and fan | ✅ | ❌ | ❌ |
-| Dictation typed into the focused window | ✅ | ✅ | 🧪 (needs Accessibility) |
-| Dictation engine: phone (offline) | ✅ | ✅ | ✅ |
-| Dictation engine: cloud | ✅ | ✅ | ✅ |
-| Dictation engine: laptop (offline whisper.cpp) | ✅ | ✅ `Install Chip.cmd --stt` downloads it | ✅ `install.py --stt` (Homebrew) |
-| Knows when you're idle or the screen is locked | ✅ | ✅ (Windows 10 lock screen proven) | 🧪 |
-| AI-agent alerts (Codex, Claude Code, Gemini CLI, opencode) | ✅ | ✅ (Claude Code hooks tested from cmd, PowerShell and Git Bash) | 🧪 |
-| Alerts for other apps' notifications | ✅ | ❌ | ❌ |
-| Music card: now playing, play/pause, next | ✅ | ✅ (read from Windows' media sessions) | ❌ |
-| Volume control | ✅ | ❌ | ❌ |
-| Music visualizer | ✅ | ❌ | ❌ |
-| Headphones on Chip while music plays | ✅ | ✅ | ❌ |
-| Chip types along with you | ✅ | ✅ (counts key presses only) | ❌ |
-| Eyes follow the mouse pointer | ✅ (GNOME extension) | ❌ | ❌ |
-| "Only connect on my home Wi-Fi" | ✅ | ✅ | ⚠️ macOS may hide the Wi-Fi name |
-| Custom skins | ✅ | ✅ (needs Node.js) | ✅ (needs Node.js) |
+## Link it to your laptop
 
-## Installation
+Optional, but it is where the laptop screens, music and typing along come from. `laptop/bridge.py` only listens on
+`127.0.0.1:8765`, and this app has no ssh client, so a small proxy on the laptop carries it over your home Wi-Fi.
 
-### 1. Install on the laptop
+**With the Windows app** (`windows/README.md`):
 
-[Download the ZIP](https://github.com/Shriaman2005/deskbuddy/archive/refs/heads/main.zip) and extract it to a folder you can keep. Chip runs from that folder.
-If you use Git, open a terminal and run:
+1. Run `Chip.exe`. It finds the Chip folder (asking once if the exe lives elsewhere), starts the bridge, and shows
+   a pairing address next to a QR code.
+2. On the phone: open Chip's notification → **Laptop address** → **scan the QR code** (or paste the address) →
+   **Test** → **Save**.
+3. Allow `Chip.exe` through Windows Firewall on private networks when asked, or the phone cannot connect.
 
-```bash
-git clone https://github.com/Shriaman2005/deskbuddy.git
-cd deskbuddy
+**On any other laptop** (`android/README.md`):
+
+```shell
+python android/bridge-lan.py
 ```
 
-Choose your laptop instructions below. After installation, continue to [phone setup](#2-set-up-the-phone).
+It prints a URL such as `http://192.168.1.5:8766/ab12cd34`; paste that into **Laptop address** → **Test** → **Save**.
 
-#### Linux (GNOME)
+Either way, the token in the path is the whole authorisation — keep it on your own Wi-Fi, and press **New code**
+(or restart the script) if it leaks. Both proxies forward to the same untouched `laptop/bridge.py`.
 
-Use Linux with GNOME (Ubuntu 24.04+ recommended), Python 3.12+, and the OpenSSH client. Git is needed if you clone the repository.
-For custom skins, install [Node.js](https://nodejs.org/) 18+.
+## Build from source
 
-Open a terminal in the Chip folder and run:
+**Android** — needs JDK 17 and the Android SDK (platform 34, build-tools 34.0.0):
 
-```bash
-laptop/install.sh
+```shell
+cd android
+./gradlew assembleDebug
 ```
 
-This installs the bridge as a systemd user service (`deskbuddy-bridge`) that starts at boot, even before you log in,
-and links the small GNOME Shell extension that lets Chip's eyes follow your mouse. **Log out and back in once** so
-GNOME loads the extension.
+The APK lands in `android/app/build/outputs/apk/debug/app-debug.apk`; `VERSION` at the repo root sets the app's
+version name. The face page is copied from `phone/www` into `assets/www` by a Gradle task at build time.
 
-Then open the dashboard: <http://127.0.0.1:8765>
+**Windows companion** — needs the .NET 8 SDK:
 
-Optional extras:
-- Music visualizer and volume need PipeWire/PulseAudio tools (`wpctl`, `parec`), which Ubuntu has by default.
-- Offline dictation on the laptop: build [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and put `whisper-cli`
-  and a model (e.g. `ggml-base-q8_0.bin` in `models/`) in `~/.local/share/deskbuddy/stt/`. The dashboard's Dictation
-  page shows whether it was found.
-
-#### Windows 10/11
-
-Chip uses the built-in Windows OpenSSH client. The installer handles Python 3.12+ and Node.js.
-
-1. Get the Chip folder: on GitHub click **Code → Download ZIP**, then right-click the ZIP in Downloads and choose
-   **Extract All… → Extract** (or git clone, see above). With a ZIP the folder is `deskbuddy-main` inside
-   `deskbuddy-main`: use the inner one, the one that has `Install Chip.cmd`.
-2. Double-click **`Install Chip.cmd`**. If Windows says the publisher could not be verified, click **Run**.
-3. Wait about a minute. If Python 3.12+ isn't installed, it installs Python 3.14 from python.org with winget, just for
-   your Windows user (no admin, no UAC). Then it creates a private Python environment and Chip's own ssh key, fetches
-   Node.js for skins, sets Chip to start when you sign in, starts it and opens the dashboard. (The first time Edge
-   opens, it shows its own welcome screen first.)
-4. In the dashboard open **Connections → Add phone**. If Windows asks whether to allow Python on the network, choose
-   **Allow** on **private networks**. If it doesn't ask and the phone can't download, the wizard shows one
-   `netsh` command to paste into an administrator terminal (and the command that undoes it).
-
-Running `Install Chip.cmd` again updates or repairs Chip; it also moves Chip to a new folder if you run it from a
-newer download. From a terminal: `"Install Chip.cmd" --uninstall` or `--repair` (the same options as `laptop\install.py`).
-Logs are in `%USERPROFILE%\.local\share\deskbuddy\bridge.log`.
-
-<details>
-<summary>Windows testing, known limits, and optional features</summary>
-
-**Tested on:** Windows 10 Pro 22H2 (build 19045), a desktop PC (Ryzen 5, wired network, no battery), a standard
-(non-admin) account, Python 3.14 and 3.15, Microsoft Edge, a phone running Termux with OpenSSH 10.6; reboot and sign-in,
-a killed bridge (back in about 8 s), pairing, auto-deploy, typing along, music, skins and dictation. CI also runs
-Windows Server's `windows-latest` on every push.
-
-Known limits on Windows:
-- Dictation can't type into a window that runs **as administrator** (Windows blocks this). Chip answers "The window in
-  front is running as administrator" instead of typing; click a normal window first. It also won't type while the PC is
-  locked.
-- Chip runs when you are signed in (it starts at sign-in, not at boot) and only in your own Windows user.
-- No GPU ring, temperatures or fan, other apps' notifications, volume control, music visualizer,
-  or eyes following the mouse. See the [platform comparison](#what-works-where).
-- Custom skins need Node.js; the installer fetches it itself (checksummed). Without it the Skins page says so.
-- Offline dictation on the laptop: run `"Install Chip.cmd" --stt` in a terminal in the Chip folder. It downloads
-  whisper-cli.exe and the small and base models (about 300 MB, checksummed, safe to repeat) into
-  `%USERPROFILE%\.local\share\deskbuddy\stt\`. Short sentences take about a second. A `whisper-cli.exe` on your PATH
-  also works. The phone and cloud engines work without it.
-- If the phone's Termux keeps stopping (Android kills it), give Termux, Termux:Boot and the kiosk app **Unrestricted**
-  battery use and run `termux-wake-lock`.
-- Don't use the Microsoft Store Python: Chip skips it and installs the python.org one next to it.
-
-</details>
-
-#### macOS (experimental)
-
-Use macOS 14+ with Python 3.12+ from python.org or Homebrew. For custom skins, install [Node.js](https://nodejs.org/) 18+.
-Open Terminal in the Chip folder and run:
-
-```bash
-python3 laptop/install.py
+```shell
+cd windows
+dotnet build Chip.Windows -c Release
+Chip.Windows\bin\Release\net8.0-windows\Chip.exe
 ```
 
-The installer adds a
-LaunchAgent so Chip starts at login, and opens **System Settings → Privacy & Security → Accessibility**: allow the
-**Python** it names there, otherwise dictation can't type. It also shows that Python.app selected in Finder: drag it
-into the Accessibility list and switch it on. Log: `~/Library/Logs/deskbuddy-bridge.log`.
-Offline dictation on the laptop: `python3 laptop/install.py --stt` installs Homebrew's `whisper-cpp` (if it isn't
-there yet), links its `whisper-cli` into `~/.local/share/deskbuddy/stt/` and downloads the small and base models
-(about 300 MB, checksummed, safe to repeat). Needs [Homebrew](https://brew.sh). Chip picks it up within 30 s.
-Please open an issue with what you see.
+For a single file you can keep anywhere (the Desktop, say), publish it; the result needs only the .NET 8 Desktop
+Runtime:
 
----
-
-### 2. Set up the phone
-
-Use an Android 7+ phone and connect both devices to the same home network. If guest Wi-Fi blocks pairing, try the phone’s hotspot. Pairing takes about five minutes.
-
-1. On the phone, install [Termux](https://f-droid.org/packages/com.termux/) and [Termux:API](https://f-droid.org/packages/com.termux.api/) from F-Droid and open Termux once.
-2. On the laptop, open the dashboard → **Connections** → **Add phone** → **Start pairing**.
-3. The dashboard shows a one-line command. Type it into Termux on the phone (it downloads the setup from your laptop,
-   checks it, installs what's needed and starts Chip's server). The download is open for 10 minutes and only for one phone.
-4. When it finishes, the phone prints a **PAIRING CODE** (4 groups of 4 characters). Type it into the dashboard and
-   press **Pin this phone**. Nothing is trusted until you do this.
-5. On the phone, give these permissions in **Settings → Apps** (the setup script lists them too):
-   - Termux → **Microphone** (for dictation)
-   - Termux → **Notifications: allowed**
-   - Termux → **Battery: Unrestricted** (otherwise Android closes the connection when the screen is off)
-   - Termux:API → **Modify system settings** — only on a phone that's dedicated to Chip, so Chip can control brightness
-
-**Check your setup.** On the laptop, open <http://127.0.0.1:8765> to see the dashboard.
-On the phone, open <http://127.0.0.1:8080> to see Chip’s face. Tap Chip and watch for a smile.
-
-Choose how you want to open Chip day to day:
-
-**A phone you also use (personal phone)**
-- Open `http://127.0.0.1:8080` in Chrome, then ⋮ → **Install app** (or **Add to Home screen**). Chip then opens full
-  screen and keeps the screen on while it's showing.
-- Turn on **Personal phone** on the dashboard's Connections page.
-- Chip runs while Termux runs: open Termux (or type `chip-start`) to start it; type `chip-stop`, or tap **Exit** in
-  Termux's notification, to stop it. `chip-restart` restarts it and keeps the connection; the dashboard's Connections
-  page has the same as **Restart Chip on the phone**, **Stop Chip on the phone** and **Start Chip when the phone starts**.
-
-**A spare phone that lives on the desk (always on)**
-- Install [Termux:Boot](https://f-droid.org/packages/com.termux.boot/) and open it once, so Chip starts by itself when the phone reboots.
-- Install **kiFOSSk**, set it as the home app, and point it at `http://127.0.0.1:8080`. Set its orientation to
-  Auto-rotate if you like; every screen has a portrait layout.
-- Set Termux, Termux:Boot and kiFOSSk to **Battery: Unrestricted** (Android Go phones kill them otherwise).
-- Long-press anywhere with one finger to reach kiFOSSk's own settings ("Switch to different launcher" gives you the
-  normal home screen back).
-
-**Optional: offline dictation on the phone.** In Termux run `bash ~/deskbuddy/stt-setup.sh`. It builds whisper.cpp
-on the phone (about 10 minutes) and downloads a small model. Without it, use the laptop or cloud engine.
-
-From now on everything is automatic: when the laptop or phone restarts, the link comes back by itself within a minute,
-and when you update the Chip folder on the laptop, the phone gets the new files the next time it connects.
-
-## Uninstall
-
-1. **Remove AI-agent hooks first.** If you enabled hooks, open **AI agents** in the laptop dashboard and remove them while Chip is running.
-2. **Stop Chip on the laptop.** Open a terminal in the Chip folder and use the command for your system.
-
-   | System | Command |
-   | --- | --- |
-   | Windows | `py -3 laptop\install.py --uninstall` |
-   | macOS | `python3 laptop/install.py --uninstall` |
-   | Linux | `systemctl --user disable --now deskbuddy-bridge` |
-
-   On Linux, also delete `~/.config/systemd/user/deskbuddy-bridge.service`. To remove saved settings, keys, and data as well, delete `~/.config/deskbuddy/` and `~/.local/share/deskbuddy/` from your user folder.
-3. **Remove Chip from the phone.** Run `chip-stop` in Termux, then delete `~/deskbuddy`. If you installed the Termux apps solely for Chip, you can uninstall them instead.
-
-## Connections and reboots
-
-Everything below is on the dashboard's **Connections** page (<http://127.0.0.1:8765/#connections>). Windows commands
-use `py -3` instead of `python3` and `laptop\chip.py` for the path.
-
-**Keep the manual.** Press **Download the manual** at the top of the Connections page. It is one page, made for your
-laptop's system (Windows, macOS or Linux), with the commands to copy and paste to start, stop or set up Chip again, for
-when the dashboard can't open (after a reboot with start-at-login off, or after you close Chip). The dashboard offers it
-again after you add a phone and when you switch start-at-login off.
-
-**Switch between phones you paired before**
-1. Open **Your phones**. Every phone you paired with the code is listed.
-2. Get that phone ready (next section), then press **Switch to this phone**. No new code is needed.
-3. If it says "key mismatch", Termux was reset on that phone: press **Pair again** and follow the wizard.
-4. **Remove...** deletes a saved phone; **Disconnect this phone...** (under Add phone) stops the link but keeps it saved.
-
-**Get the phone ready to connect**
-1. Same Wi-Fi as the laptop.
-2. Open Termux (Chip starts by itself), or type `chip-start`.
-3. Leave Termux in the background and set its battery to **Unrestricted**.
-4. Press **Switch to this phone** (or **Reconnect**).
-
-**Restart Chip on the phone**
-1. Press **Restart Chip on the phone** (the connection stays up). Or, in Termux on the phone: `chip-restart`.
-2. **Stop Chip on the phone...** (or `chip-stop`) also stops the phone's ssh server, so the laptop can't start it
-   again: open Termux on the phone and type `chip-start`.
-
-**Stop and start Chip on the laptop**
-1. Press **Stop Chip...** on the **This laptop** card, or in a terminal: `python3 laptop/chip.py stop`.
-   The dashboard closes with it, and the phone shows nothing until Chip runs again.
-2. Start it again: `python3 laptop/chip.py start`. Also: `restart`, `status`.
-
-**Don't start Chip by itself**
-1. Laptop: switch off **Start Chip when the laptop starts**, or `python3 laptop/chip.py autostart off` (`on` to undo).
-   After that, start it by hand with `python3 laptop/chip.py start`. Keep the one-page manual
-   for your laptop (**Download the manual** at the top of the Connections page, or `docs/manual/` for
-   [Windows](docs/manual/chip-manual-windows.pdf), [macOS](docs/manual/chip-manual-macos.pdf),
-   [Linux](docs/manual/chip-manual-linux.pdf)): every command to copy and paste, for when the dashboard can't open.
-2. Phone: switch off **Start Chip when the phone starts** (it needs Termux:Boot). Then Chip starts when you open
-   Termux, or when you type `chip-start`.
-
-**Set up again**
-1. Phone (after a Termux reset, or when packages broke): press **Set up again** on that phone in **Your phones**.
-   It opens the Add phone wizard: run the command it shows in Termux, then type the code the phone prints.
-2. Laptop: Windows `py -3 laptop\install.py --repair`, macOS `python3 laptop/install.py --repair`. It builds the venv
-   again and restarts Chip; your settings, Chip's ssh key, saved phones and the start-at-login choice stay.
-3. Linux: run `laptop/install.sh` again. It only rewrites the service and keeps your settings, key and phones.
-
-## Privacy and security
-
-- **Nothing leaves your home network** except weather/air-quality lookups (Open-Meteo, by city coordinates), the daily
-  update check (one anonymous request to GitHub; switch it off on the About page) and, only if you choose the cloud
-  dictation engine, the audio clip to that provider.
-- **The link** is ssh with keys only: the laptop opens one tunnel to Termux's sshd (port 8022) and pins the phone's
-  host key, so another device can't pretend to be your phone, even if it takes over its IP address. Passwords,
-  agent/X11 forwarding and port forwards into the phone are switched off in the phone's sshd config.
-- **The bridge** listens only on `127.0.0.1:8765`. Only the dashboard (origin `http://127.0.0.1:8765`) can change link
-  settings or pair a phone; web pages and the phone's page can't. The only port opened to the network is the
-  10-minute pairing download.
-- **Safe on your own phone.** Chip only uses the battery level, the Wi-Fi signal, the torch (for alerts) and, while you
-  hold the face to dictate, the microphone. It never reads your photos, messages, contacts or other apps, and never uses
-  the camera. It runs inside Termux's own sandbox, and with **Personal phone** switched on it never changes your
-  screen brightness.
-- **Notifications:** only the sending app's name is kept, never the content. **Typing along** counts key presses,
-  never which keys. **Eye tracking** reads only the pointer position while it's on. No webcam, no analytics.
-- Your settings, keys and data live in `~/.config/deskbuddy/` and `~/.local/share/deskbuddy/` (the same folders on
-  Windows and macOS, under your user folder). They're never in the repo.
-
-## Troubleshooting
-
-Run the doctor first. It checks every link and says what to do:
-```bash
-python3 -I laptop/doctor.py        # Windows: py -3 -I laptop\doctor.py
-```
-The dashboard's **Connections** page has a **Doctor** button too, and shows why the phone is offline.
-
-| Problem | Fix |
-|---|---|
-| Pairing: the phone can't download the setup | Allow Python through the firewall (private networks). On Linux the wizard shows the exact `ufw` command to allow it for this pairing only. |
-| Pairing: the laptop can't find the phone | Both must be on the same Wi-Fi. Guest/office networks often isolate devices: use your home Wi-Fi or the phone's hotspot. |
-| Chip goes offline when the phone screen turns off | Set Termux (and Termux:Boot, kiFOSSk) to **Battery: Unrestricted**. |
-| Torch, battery or voice don't work | Termux:API must be installed from F-Droid, like Termux, and opened once. Check with `termux-battery-status` in Termux. |
-| Red "Termux:API Error: Connection refused" notification | Termux:API woke too slowly (common on Android 14+). Open it once, set its battery to **Unrestricted**, allow its permissions, run `pkg upgrade termux-api`. Harmless otherwise. The dashboard's **Troubleshooting** page lists every error with its fix. |
-| "Key mismatch" on the Connections page | Something else answers at the phone's address, or Termux was reinstalled. Press **Set up again** (or **Pair again**) on that phone and type the new code. |
-| Dictation types nothing (Windows) | The focused window may be running as administrator. Click a normal window. |
-| Dictation types nothing (macOS) | Allow the Python the installer named in **Accessibility**. |
-| A feature is greyed out with "Linux only for now" | It isn't available on your OS yet (see the [table](#what-works-where)). |
-| Eyes don't follow the mouse (Linux) | Log out and back in once after installing; `doctor.py` tells you if the extension is off. |
-
-One phone pairs with one laptop at a time. Pairing a new laptop replaces the old one's key on the phone.
-
-### Useful commands
-```bash
-./deploy.sh                                   # push phone/ to the phone now (it also happens automatically)
-systemctl --user restart deskbuddy-bridge     # after editing bridge.py (Linux)
-python3 -I laptop/selftest.py                 # throwaway bridge, checks routes and capabilities
-python3 -I laptop/test_skins.py               # skin checker tests
-node laptop/check_pack.js                     # art pack check
-CHIP_FAKE_CAPS=gpu=0,media=0 python3 -I laptop/selftest.py   # pretend a feature is missing
-```
-Preview the phone page without a phone (bridge running):
-`http://127.0.0.1:8765/preview/index.html?screen=0&typing` — also `mood=focus`, `&accent=sage`, `&music`,
-`&eyes=toon`, `&skin=<id>`, `&screen=1..3`.
-
-## Codex alerts
-
-Codex alerts are available in Chip 1.3.5 and later. They’re opt-in on both fresh installs and upgrades.
-Chip can blink the phone’s torch, play a sound, or both when a local Codex turn finishes or asks for tool approval.
-
-1. Connect your phone to Chip and open **Alerts → AI agents** in the laptop dashboard.
-2. Find **Codex** and click **Install**. If it already has an older Chip hook, click **Refresh**.
-3. In Codex desktop open **Settings → Hooks**, or enter `/hooks` in the CLI. Review and trust Chip’s
-   **PermissionRequest** and **Stop** hooks. If you don’t see them, reopen Codex.
-4. Send Codex a short prompt and let it finish. You can also click **Test** in the Chip dashboard to check
-   the phone alert independently.
-
-Set sound and torch behavior under **Alerts → Attention**. To disable Codex alerts, click **Remove** in the
-**AI agents** card. Chip’s Codex hooks send a generic alert without chat text or tool details.
-
-## Updating
-
-Once a day the laptop checks GitHub for a new release of Chip. When there is one, the dashboard shows a banner and
-**About → Updates** shows what's new; Chip also says so on the phone (switch that off with **Chip mentions updates**,
-or the whole check with **Check for updates**).
-
-- **Installed with `git clone`:** press **Update now**. Chip pulls the release, restarts the bridge, and the phone
-  gets the new files by itself when it reconnects. It refuses if you've edited files in the Chip folder, so your
-  changes are never overwritten.
-- **Installed from a ZIP:** press **Update now** too (from 1.3.4 on). Chip downloads the release's ZIP from
-  GitHub, checks it, puts the new files into the same folder and restarts. Your settings, skins and paired phone are
-  kept (they live outside the Chip folder). Coming from 1.3.3 or older, or if the folder can't be written: press
-  **Download**, unzip the new version over the old folder and run the installer again.
-
-## For developers
-
-### How it fits together
-```
- Phone (Termux)                                     Laptop
- ┌────────────────────────────┐   ssh -R 8765    ┌──────────────────────────────────┐
- │ face page  127.0.0.1:8080  │ ◄──────────────► │ bridge.py  127.0.0.1:8765        │
- │ server.py  (page, torch,   │  one tunnel over │  stats, typing, dictation,       │
- │   speech, dictation)       │   home Wi-Fi     │  settings, dashboard, link       │
- │ sshd :8022 (keys only)     │                  │ platforms/{linux,windows,macos}  │
- └────────────────────────────┘                  └──────────────────────────────────┘
+```shell
+dotnet publish Chip.Windows -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true
 ```
 
-CI (`.github/workflows/ci.yml`) runs the checks on Linux, Windows and macOS on every push, including a fake phone
-for the tunnel and real typing into Notepad on Windows.
+The bridge itself needs Python 3.12+ with `psutil` — either from running `Install Chip.cmd` once, or a normal
+Python install with `pip install -r laptop/requirements.txt`.
 
-Contributions and bug reports are welcome: please include the output of `doctor.py`.
+## How it works
 
-### Traffic counters
+| Upstream Termux setup | In this app |
+| --- | --- |
+| `phone/server.py` under Termux | A loopback HTTP server inside the app on `127.0.0.1:8080`, same routes, same `Host`/`Origin` guard, `Cache-Control: no-cache` |
+| `termux-battery-status`, `termux-wifi-connectioninfo` | `Battery.java` |
+| `termux-tts-speak`, `termux-torch`, `termux-brightness` | `Speaker.java`, `Torch.java`, and the app window's own brightness (no `WRITE_SETTINGS`) |
+| `alert.py` sounds | `Sounds.java`, the same formulas, played with `AudioTrack` |
+| `dictation.py` + whisper.cpp | `Dictation.java`, Android's speech recogniser |
+| kiFOSSk kiosk + Termux:Boot | Immersive fullscreen WebView, a foreground service, and `BootReceiver` |
+| The ssh tunnel to `bridge.py` | A token-in-path LAN proxy (`windows/` or `android/bridge-lan.py`) |
 
-The badges show cumulative repository views and full clones from the dates we’ve collected. The first run starts
-with the latest 14 days available from GitHub. After that, the workflow saves daily counts in `.github/traffic.json`
-and updates dates it has already seen. Days outside GitHub’s 14-day window can only be included if they were
-previously saved. [Traffic workflow](.github/workflows/traffic.yml)
+The page, the service worker and every `/api/*` call are exactly upstream's, so the app and the Termux setup stay
+in sync. Details and the differences from the Termux version are in [`android/README.md`](android/README.md) and
+[`windows/README.md`](windows/README.md).
 
-1. Create a fine-grained GitHub personal access token scoped to this repository with **Administration: Read-only**
-   permission for the [traffic API](https://docs.github.com/en/rest/metrics/traffic).
-2. In the repository, go to **Settings → Secrets and variables → Actions** and add the token as a repository secret
-   named `TRAFFIC_READ_TOKEN`.
-3. Once the workflow is on the default branch, open **Actions → Update README traffic counters → Run workflow**.
-   The badges show `pending` until the first successful refresh. The workflow needs permission to push its badge
-   updates to the default branch.
+## Privacy
 
----
+No accounts, no analytics, no telemetry. The app talks to the network only for the laptop link when you set one up;
+the face's weather and air-quality strip is upstream's own public weather lookup. Location permission is used to
+read the Wi-Fi name and for nothing else, the microphone opens only while you dictate, and the camera permission is
+for the torch only — the app never opens a camera preview. Settings stay on the device
+(`%APPDATA%\Chip\windows.json` on the laptop, shared preferences on the phone).
 
-## Credits and license
+## Versions
 
-Chip's art and animation were designed in Claude Design. Pixel font: VT323. Weather and air quality:
-[Open-Meteo](https://open-meteo.com/). Speech: [whisper.cpp](https://github.com/ggml-org/whisper.cpp).
+- **v2 — stable** (tag [`v2`](https://github.com/Pixel-Yuvi/chip/releases/tag/v2)) — the current release: the app
+  and the Windows companion, with the docs, icon and screenshot in this README.
+- **v1** (tag [`v1`](https://github.com/Pixel-Yuvi/chip/releases/tag/v1)) — the first complete build of the same
+  app and companion.
 
-[MIT License](LICENSE) © 2026 Aman Shrivastava
+What changed between them: [`CHANGELOG.md`](CHANGELOG.md).
+
+## Credits and licence
+
+Chip is [DeskBuddy](https://github.com/Shriaman2005/deskbuddy) by **Shriaman2005** — the face, the art, the laptop
+bridge and the phone page are theirs, under the MIT licence in [`LICENSE`](LICENSE). This repository adds the
+Android app in `android/` and the Windows companion in `windows/`, and leaves the upstream files untouched.

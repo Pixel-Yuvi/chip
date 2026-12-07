@@ -11,3 +11,7 @@ SUBMISSION_INFO.md
 CLAUDE.md
 docs/port/
 reports
+
+# stray APKs built at the repo root (the app's own APK is android/Chip-<version>-debug.apk)
+/app-debug.apk
+/app-release.apk
