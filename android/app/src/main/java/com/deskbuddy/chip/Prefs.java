@@ -46,12 +46,29 @@ final class Prefs {
         return value;
     }
 
-    boolean askedBattery() {
-        return sp.getBoolean("askedBattery", false);
+    /** The weather place set on the phone, or null while the face page's config.js is still the one in use. */
+    Place.Spot place() {
+        String name = sp.getString("placeName", "").trim();
+        String lat = sp.getString("placeLat", "");
+        String lon = sp.getString("placeLon", "");
+        if (name.isEmpty() || lat.isEmpty() || lon.isEmpty()) return null;
+        try {
+            return new Place.Spot(name, Double.parseDouble(lat), Double.parseDouble(lon));
+        } catch (NumberFormatException bad) {
+            return null;
+        }
     }
 
-    void setAskedBattery() {
-        sp.edit().putBoolean("askedBattery", true).apply();
+    void setPlace(String name, double lat, double lon) {
+        sp.edit()
+                .putString("placeName", name)
+                .putString("placeLat", String.valueOf(lat))
+                .putString("placeLon", String.valueOf(lon))
+                .apply();
+    }
+
+    void clearPlace() {
+        sp.edit().remove("placeName").remove("placeLat").remove("placeLon").apply();
     }
 
     boolean askedLocation() {
@@ -62,17 +79,11 @@ final class Prefs {
         sp.edit().putBoolean("askedLocation", true).apply();
     }
 
-    /** Up to three times a minute: enough to come back from a one-off crash, not enough to loop all night. */
+    /** At most one restart a minute: enough for a one-off crash, never a loop that keeps the phone awake. */
     boolean mayRestartAfterCrash() {
         long now = System.currentTimeMillis();
-        long start = sp.getLong("crashStart", 0);
-        int count = sp.getInt("crashCount", 0);
-        if (now - start > 60000) {
-            start = now;
-            count = 0;
-        }
-        count++;
-        sp.edit().putLong("crashStart", start).putInt("crashCount", count).apply();
-        return count <= 3;
+        if (now - sp.getLong("crashAt", 0) < 60000) return false;
+        sp.edit().putLong("crashAt", now).apply();
+        return true;
     }
 }

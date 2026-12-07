@@ -8,6 +8,8 @@ import android.provider.Settings;
 
 import org.json.JSONObject;
 
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
 /** The /api routes phone/server.py answers, with Android in place of Termux:API. */
@@ -38,6 +40,7 @@ final class Api {
             if ("GET".equals(method)) {
                 if (path.equals("/api/status")) return json(status(ctx), 200);
                 if (path.equals("/api/dictate/status")) return json(app.dictation().status(), 200);
+                if (path.equals("/api/settings")) return json(settings(), 200);
             } else if ("POST".equals(method)) {
                 switch (path) {
                     case "/api/brightness":
@@ -54,6 +57,20 @@ final class Api {
                         return ok();
                     case "/api/launch":
                         return launch(ctx, uri);
+                    case "/api/settings/laptop":
+                        return laptop(app, uri);
+                    case "/api/settings/test":
+                        return test(uri);
+                    case "/api/settings/place":
+                        return place(app, uri);
+                    case "/api/settings/place/auto":
+                        return autoPlace(app);
+                    case "/api/settings/place/clear":
+                        app.prefs().clearPlace();
+                        app.reloadUi();
+                        return ok();
+                    case "/api/settings/find":
+                        return find(uri);
                     case "/api/dictate/start":
                         return json(app.dictation().start(), 200);
                     case "/api/dictate/stop":
@@ -148,6 +165,92 @@ final class Api {
         } catch (Exception e) {
             return jsonString("{\"error\":\"could not open\"}", 500);
         }
+    }
+
+    /** What the settings page shows: the laptop link, and the weather place (null = config.js's own). */
+    private static JSONObject settings() throws Exception {
+        ChipApp app = ChipApp.get();
+        String laptop = app.prefs().laptopUrl();
+        JSONObject out = new JSONObject();
+        out.put("laptop", laptop);
+        out.put("laptopDefault", Prefs.DEFAULT_LAPTOP.equals(laptop));
+        Place.Spot spot = app.prefs().place();
+        out.put("place", spot == null ? JSONObject.NULL : spotJson(spot));
+        return out;
+    }
+
+    private static Reply laptop(ChipApp app, Uri uri) {
+        String url = uri.getQueryParameter("url");
+        if (url == null) return jsonString("{\"error\":\"url missing\"}", 400);
+        app.prefs().setLaptopUrl(url);
+        app.reloadUi();
+        return ok();
+    }
+
+    /** The address is fetched here, not in the page, so the laptop link needs no CORS. */
+    private static Reply test(Uri uri) throws Exception {
+        String address = Prefs.sanitize(uri.getQueryParameter("url"));
+        if (address.isEmpty()) return jsonString("{\"error\":\"paste the address first\"}", 400);
+        JSONObject out = new JSONObject();
+        try {
+            HttpURLConnection connection = (HttpURLConnection) new URL(address + "/stats").openConnection();
+            connection.setConnectTimeout(4000);
+            connection.setReadTimeout(6000);
+            connection.setRequestProperty("Accept", "application/json");
+            int code = connection.getResponseCode();
+            connection.disconnect();
+            out.put("ok", code == 200).put("status", code);
+        } catch (Exception e) {
+            out.put("ok", false);
+        }
+        return json(out, 200);
+    }
+
+    private static Reply place(ChipApp app, Uri uri) throws Exception {
+        String name = uri.getQueryParameter("name");
+        String lat = uri.getQueryParameter("lat");
+        String lon = uri.getQueryParameter("lon");
+        if (name == null || lat == null || lon == null) {
+            return jsonString("{\"error\":\"name, lat and lon are required\"}", 400);
+        }
+        double latitude;
+        double longitude;
+        try {
+            latitude = Double.parseDouble(lat.trim());
+            longitude = Double.parseDouble(lon.trim());
+        } catch (NumberFormatException e) {
+            return jsonString("{\"error\":\"lat and lon must be numbers\"}", 400);
+        }
+        if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+            return jsonString("{\"error\":\"lat and lon are out of range\"}", 400);
+        }
+        String clean = name.trim();
+        app.prefs().setPlace(clean.isEmpty() ? "My location" : clean, latitude, longitude);
+        app.reloadUi();
+        return ok();
+    }
+
+    /** One fix from the phone's providers, saved as the place. */
+    private static Reply autoPlace(ChipApp app) throws Exception {
+        Place.Spot spot = Place.detect(app);
+        if (spot == null) {
+            return jsonString("{\"error\":\"no location fix — allow Location for Chip, or type a city\"}", 200);
+        }
+        app.prefs().setPlace(spot.name, spot.lat, spot.lon);
+        app.reloadUi();
+        return json(spotJson(spot), 200);
+    }
+
+    private static Reply find(Uri uri) throws Exception {
+        String query = uri.getQueryParameter("q");
+        if (query == null || query.trim().isEmpty()) return jsonString("{\"error\":\"type a city first\"}", 400);
+        Place.Spot spot = Place.find(query);
+        if (spot == null) return jsonString("{\"error\":\"no place called that\"}", 200);
+        return json(spotJson(spot), 200);
+    }
+
+    private static JSONObject spotJson(Place.Spot spot) throws Exception {
+        return new JSONObject().put("name", spot.name).put("lat", spot.lat).put("lon", spot.lon);
     }
 
     private static Integer intParam(Uri uri, String name, Integer fallback) {

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Chip settings</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+
+<header><span class="mark">Chip</span><h1>Settings</h1></header>
+
+<main>
+  <section class="card">
+    <h2>Weather place</h2>
+    <p class="now" id="place-now">Reading…</p>
+    <div class="row">
+      <input id="city" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Type a city">
+      <button id="find" class="primary">Use city</button>
+    </div>
+    <div class="row">
+      <button id="auto">Use my location</button>
+      <button id="clear">Clear</button>
+    </div>
+    <p class="note" id="place-note"></p>
+  </section>
+
+  <section class="card">
+    <h2>Laptop</h2>
+    <p class="note">Only needed for laptop stats, music, typing along and dictation into the laptop. Run Chip for Windows
+      (or <code>python android/bridge-lan.py</code>), then paste the address it shows.</p>
+    <div class="row"><input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+        placeholder="http://192.168.1.5:8766/ab12cd34"></div>
+    <div class="row">
+      <button id="test">Test</button>
+      <button id="save" class="primary">Save</button>
+    </div>
+    <p class="note" id="laptop-note"></p>
+  </section>
+
+  <p class="foot">Chip runs only while it is open. It stops when you leave it, and nothing starts at boot.</p>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  const esc = (s) => String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  async function getJSON(url) {
+    try {
+      const r = await fetch(url, { cache: "no-store" });
+      return r.ok ? await r.json() : null;
+    } catch (e) { return null; }
+  }
+
+  async function post(path, params) {
+    const query = params ? "?" + new URLSearchParams(params).toString() : "";
+    try {
+      const r = await fetch("/api/settings" + path + query, { method: "POST", cache: "no-store" });
+      return await r.json();
+    } catch (e) { return null; }
+  }
+
+  function note(el, text, tone) {
+    el.textContent = text;
+    if (tone) el.dataset.tone = tone;
+    else delete el.dataset.tone;
+  }
+
+  async function refresh() {
+    const s = await getJSON("/api/settings");
+    const placeNote = $("place-note");
+    if (!s) {
+      note(placeNote, "Chip's settings are not answering. Reopen Chip and try again.", "bad");
+      return;
+    }
+    $("url").value = s.laptopDefault ? "" : s.laptop;
+    note($("laptop-note"), s.laptopDefault ? "No laptop linked: standalone Chip."
+      : "Linked to " + s.laptop);
+    const spot = s.place;
+    $("place-now").innerHTML = spot
+      ? "<b>" + esc(spot.name) + "</b> · " + Number(spot.lat).toFixed(2) + ", " + Number(spot.lon).toFixed(2)
+      : "<b>the face page's place</b> · from config.js";
+    note(placeNote, spot ? "Set on this phone."
+      : "Detect it, or type a city, to stop borrowing the face page's place.");
+  }
+
+  $("find").addEventListener("click", async () => {
+    const city = $("city").value.trim();
+    if (!city) return note($("place-note"), "Type a city first.", "warn");
+    note($("place-note"), "Looking for " + city + "…");
+    const spot = await post("/find", { q: city });
+    if (!spot || spot.error) {
+      return note($("place-note"), (spot && spot.error) || "Could not reach the weather service.", "bad");
+    }
+    const saved = await post("/place", { name: spot.name, lat: spot.lat, lon: spot.lon });
+    if (!saved) return note($("place-note"), "Could not save that place.", "bad");
+    note($("place-note"), "Saved " + spot.name + ". The face reloads with it.", "good");
+    $("city").value = "";
+    refresh();
+  });
+
+  $("auto").addEventListener("click", async () => {
+    note($("place-note"), "Asking the phone for a location…");
+    const spot = await post("/place/auto");
+    if (!spot || spot.error) {
+      return note($("place-note"), (spot && spot.error) || "No fix — type a city instead.", "bad");
+    }
+    note($("place-note"), "Saved " + spot.name + ". The face reloads with it.", "good");
+    refresh();
+  });
+
+  $("clear").addEventListener("click", async () => {
+    const answer = await post("/place/clear");
+    if (!answer) return note($("place-note"), "Could not clear that.", "bad");
+    note($("place-note"), "Back to the face page's own place.", "good");
+    refresh();
+  });
+
+  $("test").addEventListener("click", async () => {
+    const url = $("url").value.trim();
+    if (!url) return note($("laptop-note"), "Paste the address first.", "warn");
+    note($("laptop-note"), "Asking the laptop…");
+    const answer = await post("/test", { url });
+    if (!answer) return note($("laptop-note"), "Could not run the test.", "bad");
+    if (answer.ok) return note($("laptop-note"), "The laptop answered — tap Save to use it.", "good");
+    if (answer.error) return note($("laptop-note"), "No answer — is Chip for Windows running, on the same Wi-Fi?", "bad");
+    note($("laptop-note"), "The laptop answered " + answer.status + ". Check the address and its code.", "bad");
+  });
+
+  $("save").addEventListener("click", async () => {
+    const answer = await post("/laptop", { url: $("url").value });
+    if (!answer) return note($("laptop-note"), "Could not save that.", "bad");
+    note($("laptop-note"), "Saved. The face reloads with it.", "good");
+    refresh();
+  });
+
+  $("city").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); $("find").click(); }
+  });
+  $("url").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); $("save").click(); }
+  });
+
+  refresh();
+</script>
+</body>
+</html>

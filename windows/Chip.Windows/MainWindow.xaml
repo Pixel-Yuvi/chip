@@ -78,7 +78,7 @@
                 <StackPanel Margin="0,0,16,0">
                 <TextBlock Text="Connect your phone" FontSize="15" FontWeight="SemiBold"/>
                 <TextBlock Foreground="{StaticResource Muted}" Margin="0,4,0,10"
-                           Text="In Chip on the phone: pull down its notification, tap Laptop address, then scan this code or paste the address."/>
+                           Text="In Chip on the phone: long-press its icon, open Settings, then scan this code or paste the address."/>
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>

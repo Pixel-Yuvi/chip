@@ -2,6 +2,18 @@
 
 Two tags are published. **`v2` is the stable one — use it.**
 
+## Unreleased — on `main`
+
+- Chip stops when you leave it: the foreground service, the ongoing notification, the boot receiver and the
+  battery-optimisation prompt are gone. The page's timers pause while Chip is away and carry on where they were.
+- **Settings** (long-press the Chip icon → Settings) is now a page on the app's own server, drawn with the face's
+  VT323 font, palette and pixel boxes instead of a plain white dialog.
+- **Weather place** can be set on the phone: **Use my location** (a fix from the phone's providers, town name from
+  Geocoder) or a typed city (Open-Meteo geocoding); **Clear** returns to `config.js`. The app patches the place
+  into the `config.js` it serves to the untouched face page and reloads it.
+- Permissions: `ACCESS_COARSE_LOCATION` added; `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `WAKE_LOCK`,
+  `RECEIVE_BOOT_COMPLETED`, `POST_NOTIFICATIONS` and `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` removed.
+
 ## v2 — stable
 
 The branding and documentation release: everything in `v1`, plus what you need to find, install and pair it. No

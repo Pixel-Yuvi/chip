@@ -44,29 +44,30 @@ public final class ChipApp extends Application {
 
     /**
      * Reopens Chip after a crash: the alarm outlives this process, so a dead WebView or a bad frame does not leave
-     * the phone on a black screen. Three tries a minute, so a crash that always happens stays down and visible.
+     * the phone on a black screen.
      */
     private void restartAfterCrash() {
         Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
         Thread.setDefaultUncaughtExceptionHandler((thread, error) -> {
             try {
-                if (prefs.mayRestartAfterCrash()) {
-                    Intent again = new Intent(this, MainActivity.class)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                    PendingIntent pending = PendingIntent.getActivity(this, 3, again,
-                            PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_IMMUTABLE);
-                    AlarmManager alarms = getSystemService(AlarmManager.class);
-                    if (alarms != null) {
-                        alarms.set(AlarmManager.ELAPSED_REALTIME,
-                                SystemClock.elapsedRealtime() + RESTART_DELAY_MS, pending);
-                    }
-                }
-                Log.e(TAG, "Chip stopped unexpectedly", error);
+                restartSoon();
             } catch (Exception ignored) {
-                // the original handler below still reports the crash
+                // a failed restart must not swallow the crash reported below
+            } finally {
+                Log.e(TAG, "Chip stopped unexpectedly", error);
+                if (previous != null) previous.uncaughtException(thread, error);
             }
-            if (previous != null) previous.uncaughtException(thread, error);
         });
+    }
+
+    private void restartSoon() {
+        if (!prefs.mayRestartAfterCrash()) return;
+        Intent again = new Intent(this, MainActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        PendingIntent pending = PendingIntent.getActivity(this, 3, again,
+                PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_IMMUTABLE);
+        getSystemService(AlarmManager.class).set(AlarmManager.ELAPSED_REALTIME,
+                SystemClock.elapsedRealtime() + RESTART_DELAY_MS, pending);
     }
 
     Prefs prefs() {

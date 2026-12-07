@@ -193,14 +193,25 @@ final class HttpServer implements Runnable {
         send(out, 200, mimeFor(rel), body, head);
     }
 
-    /** config.js with the paired laptop address swapped in, so the page talks to bridge-lan.py. */
+    /**
+     * config.js with this phone's settings swapped in: the paired laptop address, and the weather place
+     * chosen in Settings. The page itself stays upstream's, so an upstream update never has to be merged.
+     */
     private byte[] patchedConfig() throws IOException {
         String text = new String(readAsset("config.js"), StandardCharsets.UTF_8);
-        String url = ChipApp.get().prefs().laptopUrl();
+        Prefs prefs = ChipApp.get().prefs();
+        String url = prefs.laptopUrl();
         if (!Prefs.DEFAULT_LAPTOP.equals(url)) {
             String escaped = url.replace("\\", "\\\\").replace("\"", "\\\"");
             text = text.replaceFirst("laptop:\\s*\"[^\"]*\"",
                     java.util.regex.Matcher.quoteReplacement("laptop: \"" + escaped + "\""));
+        }
+        Place.Spot place = prefs.place();
+        if (place != null) {
+            String name = place.name.replace("\\", "\\\\").replace("\"", "\\\"");
+            text = text.replaceFirst("location:\\s*\\{[^}]*\\}",
+                    java.util.regex.Matcher.quoteReplacement(String.format(Locale.ROOT,
+                            "location: { name: \"%s\", lat: %.4f, lon: %.4f }", name, place.lat, place.lon)));
         }
         return text.getBytes(StandardCharsets.UTF_8);
     }

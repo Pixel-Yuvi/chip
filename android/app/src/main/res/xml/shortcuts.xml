@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press Chip in the launcher: Chip's own settings, without a notification to keep alive. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="settings"
+        android:shortcutLongLabel="@string/settings"
+        android:shortcutShortLabel="@string/shortcut_settings">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetClass="com.deskbuddy.chip.SettingsActivity"
+            android:targetPackage="com.deskbuddy.chip" />
+    </shortcut>
+</shortcuts>

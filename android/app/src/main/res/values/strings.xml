@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Chip</string>
-    <string name="laptop_address">Laptop address</string>
+    <string name="settings">Chip settings</string>
+    <string name="shortcut_settings">Settings</string>
 </resources>

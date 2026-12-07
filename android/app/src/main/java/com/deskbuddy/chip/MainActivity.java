@@ -2,15 +2,11 @@ package com.deskbuddy.chip;
 
 import android.Manifest;
 import android.app.Activity;
-import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.PowerManager;
-import android.provider.Settings;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.View;
@@ -49,7 +45,6 @@ public final class MainActivity extends Activity {
         root.setBackgroundColor(0xFF000000);
         setContentView(root);
 
-        startChipService();
         String failure = ChipApp.get().startServer();
         if (failure == null) showFace();
         else showProblem(failure);
@@ -62,6 +57,21 @@ public final class MainActivity extends Activity {
         super.onResume();
         immersive();
         keepScreenOn();
+        if (web != null) {
+            web.onResume();
+            web.resumeTimers();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        // Nothing runs in the background: away from Chip the page's timers stop, and they carry on where
+        // they were when you come back. No service, no notification, nothing at boot.
+        if (web != null) {
+            web.onPause();
+            web.pauseTimers();
+        }
     }
 
     @Override
@@ -103,16 +113,6 @@ public final class MainActivity extends Activity {
                 requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_PERMISSIONS);
             }
         });
-    }
-
-    private void startChipService() {
-        Intent intent = new Intent(this, ChipService.class);
-        try {
-            if (Build.VERSION.SDK_INT >= 26) startForegroundService(intent);
-            else startService(intent);
-        } catch (Exception e) {
-            Log.w(ChipApp.TAG, "could not start the service", e);
-        }
     }
 
     private void showFace() {
@@ -185,33 +185,17 @@ public final class MainActivity extends Activity {
         }, 2000);
     }
 
-    /** Permissions asked once, up front: the notification and the Wi-Fi name Chip shows. */
+    /**
+     * Asked once, up front: the Wi-Fi name on the status card and the weather place in Settings both need
+     * location. Deny it and everything else still works.
+     */
     private void firstRun() {
         Prefs prefs = ChipApp.get().prefs();
-        if (Build.VERSION.SDK_INT >= 33
-                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_PERMISSIONS);
-        }
         if (!prefs.askedLocation()
                 && checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             prefs.setAskedLocation();
-            requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQ_PERMISSIONS);
-        }
-        if (!prefs.askedBattery()) {
-            prefs.setAskedBattery();
-            ui.postDelayed(this::askBattery, 1500);
-        }
-    }
-
-    private void askBattery() {
-        try {
-            PowerManager power = getSystemService(PowerManager.class);
-            if (power != null && power.isIgnoringBatteryOptimizations(getPackageName())) return;
-            Intent intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-                    Uri.parse("package:" + getPackageName()));
-            startActivity(intent);
-        } catch (Exception ignored) {
-            // the prompt is a convenience; Chip runs without it, Android just may sleep it sooner
+            requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION}, REQ_PERMISSIONS);
         }
     }
 

@@ -13,7 +13,7 @@ Nothing in the Chip folder is changed: stop this script and the bridge is loopba
     python android/bridge-lan.py --port 8766        # another port
 
 Start laptop/bridge.py first (the Chip installer does that), then paste the printed URL into
-Chip -> notification -> "Laptop address".
+Chip -> Settings -> "Laptop address" (long-press Chip's icon in the launcher).
 """
 
 import argparse
@@ -145,7 +145,7 @@ def main():
     print(f"    proxy:   http://{lan_ip()}:{args.port}")
     print()
     print("  Paste this into Chip on the phone")
-    print("  (pull down the notification -> \"Laptop address\"):")
+    print("  (long-press Chip's icon -> Settings -> \"Laptop address\"):")
     print()
     print(f"    {url}")
     print()

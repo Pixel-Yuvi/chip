@@ -68,17 +68,26 @@ Nothing in `laptop/` or `phone/` is modified: the app and the companion are addi
    Allow "install unknown apps" for whatever you opened it from.
 3. Open **Chip**. It runs fullscreen and keeps the screen on.
 
-The APK is debug-signed, so Play Protect may ask you to confirm the install. First launch asks for a few things,
-each only when needed:
+The APK is debug-signed, so Play Protect may ask you to confirm the install. Chip runs only while it is open: no
+ongoing notification, nothing started at boot, no battery-optimisation prompt, and the page's timers pause while
+you are away and carry on when you come back. Permissions are asked only when something needs one:
 
-- **Notifications** (Android 13+) — the ongoing notification is how Chip stays alive, and where the laptop
-  address lives.
-- **Location** — only so the Wi-Fi name can be shown on the status card. Deny it and everything else works.
-- **Battery optimisation exemption** — so Android does not suspend Chip while the screen is off.
+- **Location** — the Wi-Fi name on the status card and the weather place both need it. Deny it and everything
+  else works; a place can also be typed in by hand.
 - **Microphone** — the first time you hold the face with two fingers, never before.
 
-Optional: make Chip your home app (Settings → Apps → Default apps → Home app) to use it as a launcher, and leave
-it installed for the boot receiver to bring the face back after a restart.
+Optional: make Chip your home app (Settings → Apps → Default apps → Home app) to use it as a launcher.
+
+### Settings
+
+Long-press Chip's icon in the launcher and pick **Settings**. It is drawn with the face's own font, palette and
+pixel boxes, and holds the two things that belong to the phone rather than the laptop:
+
+- **Weather place** — **Use my location** takes a fix from the phone and saves the town it names; type a city and
+  press **Use city** instead if you prefer; **Clear** goes back to the place `config.js` ships with. The face
+  reloads and fetches the new forecast. With a laptop connected, the dashboard's own place still wins, as
+  upstream intends.
+- **Laptop address** — the pairing URL, with **Test** asking the laptop for `/stats` before you save it.
 
 ## Link it to your laptop
 
@@ -89,8 +98,8 @@ Optional, but it is where the laptop screens, music and typing along come from. 
 
 1. Run `Chip.exe`. It finds the Chip folder (asking once if the exe lives elsewhere), starts the bridge, and shows
    a pairing address next to a QR code.
-2. On the phone: open Chip's notification → **Laptop address** → **scan the QR code** (or paste the address) →
-   **Test** → **Save**.
+2. On the phone: long-press Chip's icon → **Settings** → **Laptop address** → **scan the QR code** (or paste the
+   address) → **Test** → **Save**.
 3. Allow `Chip.exe` through Windows Firewall on private networks when asked, or the phone cannot connect.
 
 **On any other laptop** (`android/README.md`):
@@ -145,7 +154,7 @@ Python install with `pip install -r laptop/requirements.txt`.
 | `termux-tts-speak`, `termux-torch`, `termux-brightness` | `Speaker.java`, `Torch.java`, and the app window's own brightness (no `WRITE_SETTINGS`) |
 | `alert.py` sounds | `Sounds.java`, the same formulas, played with `AudioTrack` |
 | `dictation.py` + whisper.cpp | `Dictation.java`, Android's speech recogniser |
-| kiFOSSk kiosk + Termux:Boot | Immersive fullscreen WebView, a foreground service, and `BootReceiver` |
+| kiFOSSk kiosk + Termux:Boot | Immersive fullscreen WebView that runs while it is open; nothing at boot |
 | The ssh tunnel to `bridge.py` | A token-in-path LAN proxy (`windows/` or `android/bridge-lan.py`) |
 
 The page, the service worker and every `/api/*` call are exactly upstream's, so the app and the Termux setup stay
@@ -156,7 +165,8 @@ in sync. Details and the differences from the Termux version are in [`android/RE
 
 No accounts, no analytics, no telemetry. The app talks to the network only for the laptop link when you set one up;
 the face's weather and air-quality strip is upstream's own public weather lookup. Location permission is used to
-read the Wi-Fi name and for nothing else, the microphone opens only while you dictate, and the camera permission is
+read the Wi-Fi name and to find your weather place and for nothing else, the microphone opens only while you
+dictate, and the camera permission is
 for the torch only — the app never opens a camera preview. Settings stay on the device
 (`%APPDATA%\Chip\windows.json` on the laptop, shared preferences on the phone).
 

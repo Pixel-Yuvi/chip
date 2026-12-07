@@ -1,0 +1,80 @@
+/* Chip's settings: the face page's own tokens and pixel boxes, so both screens are visibly one app. */
+:root {
+  --bg: #000;
+  --fg: #e9f7ff;
+  --muted: #6f8796;
+  --soft: #a9c2d1;
+  --card: #0b141b;
+  --line: #172630;
+  --eye: #4de8ff;
+  --good: #5dffa8;
+  --warn: #ffb347;
+  --bad: #ff5d6c;
+  --px: 3px;
+}
+
+@font-face { font-family: "VT323"; src: url("/fonts/vt323.woff2") format("woff2"); font-display: block; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body {
+  min-height: 100%;
+  padding: 26px 20px 44px;
+  font-family: "VT323", ui-monospace, monospace;
+  font-size: 22px;
+  line-height: 1.32;
+  -webkit-tap-highlight-color: transparent;
+}
+/* the same faint CRT scanlines as the face */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+}
+
+header { display: flex; align-items: baseline; gap: 12px; margin: 0 0 22px; }
+header .mark { color: var(--eye); text-transform: uppercase; letter-spacing: .3em; font-size: 19px; }
+header h1 { margin: 0; font-size: 32px; font-weight: 400; letter-spacing: .03em; }
+
+.card {
+  background: var(--card);
+  padding: 16px 16px 18px;
+  margin: 0 0 18px;
+  box-shadow: 0 calc(-1 * var(--px)) 0 0 var(--line), 0 var(--px) 0 0 var(--line),
+    calc(-1 * var(--px)) 0 0 0 var(--line), var(--px) 0 0 0 var(--line);
+}
+
+h2 {
+  margin: 0 0 8px; font-size: 25px; font-weight: 400;
+  text-transform: uppercase; letter-spacing: .08em;
+}
+h2::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; background: var(--eye); vertical-align: 2px; }
+
+.now { margin: 0; color: var(--soft); }
+.now b { color: var(--fg); font-weight: 400; }
+
+.note { margin: 12px 0 0; color: var(--muted); font-size: 19px; min-height: 1.3em; }
+.note[data-tone="good"] { color: var(--good); }
+.note[data-tone="warn"] { color: var(--warn); }
+.note[data-tone="bad"] { color: var(--bad); }
+
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.row input { flex: 1 1 200px; }
+
+input {
+  width: 100%; padding: 9px 12px; font: inherit; font-size: 22px;
+  color: var(--fg); background: #070d11; border: 0; outline: 0;
+  box-shadow: inset 0 0 0 var(--px) var(--line);
+}
+input::placeholder { color: #46606f; }
+input:focus { box-shadow: inset 0 0 0 var(--px) #24526a; }
+
+button {
+  font: inherit; font-size: 21px; padding: 7px 15px; cursor: pointer;
+  color: var(--soft); background: #0f1d26; border: 0;
+  box-shadow: 0 calc(-1 * var(--px)) 0 0 var(--line), 0 var(--px) 0 0 var(--line),
+    calc(-1 * var(--px)) 0 0 0 var(--line), var(--px) 0 0 0 var(--line);
+}
+button:active { background: #15303d; color: var(--fg); }
+button.primary { color: #052029; background: var(--eye); }
+
+.foot { margin: 22px 0 0; color: var(--muted); font-size: 19px; }

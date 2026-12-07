@@ -32,8 +32,8 @@ Desktop Runtime. Remember the Chip folder once and that copy works from anywhere
 | The link | A token-in-the-path HTTP proxy (like `android/bridge-lan.py`) on `0.0.0.0:8766`, forwarding to `127.0.0.1:8765` with the `Host`/`Origin` the bridge insists on, plus CORS. |
 | The window | Status of both, the pairing address as a QR code and as text to paste, a Copy button, port/Wi-Fi switches, a new-code button and a live log. |
 
-Start it, then on the phone open Chip's notification → **Laptop address** → scan the code in the window (or paste
-the address) → Save. The PHONE LINK card turns green within a few seconds, and Chip's laptop screens come alive.
+Start it, then on the phone long-press Chip's icon → **Settings** → **Laptop address** → scan the code in the window
+(or paste the address) → Save. The PHONE LINK card turns green within a few seconds, and Chip's laptop screens come alive.
 
 Windows will ask once whether `Chip.exe` may use the network — **allow private networks**, or the phone can't
 connect. The port and pairing code are kept in `%APPDATA%\Chip\windows.json`.
