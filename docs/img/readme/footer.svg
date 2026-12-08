@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="150" viewBox="0 0 1200 150" role="img" aria-label="Chip asleep: made of pixels, MIT licensed">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#080d12"/>
+      <stop offset="1" stop-color="#030507"/>
+    </linearGradient>
+    <filter id="fglow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="150" rx="16" fill="url(#fbg)"/>
+  <rect x="1" y="1" width="1198" height="148" rx="16" fill="none" stroke="#153038"/>
+
+  <!-- sleeping eyes: thin lines that breathe -->
+  <g fill="#2ee6f2">
+    <rect x="548" y="52" width="34" height="5" rx="2">
+      <animate attributeName="height" values="5;5;14;5;5" keyTimes="0;0.8;0.86;0.92;1" dur="5.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="618" y="52" width="34" height="5" rx="2">
+      <animate attributeName="height" values="5;5;14;5;5" keyTimes="0;0.8;0.86;0.92;1" dur="5.5s" begin="0.1s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <g fill="#2ee6f2" opacity="0.35" filter="url(#fglow)">
+    <rect x="548" y="52" width="34" height="6" rx="2"/>
+    <rect x="618" y="52" width="34" height="6" rx="2"/>
+  </g>
+
+  <text x="600" y="104" text-anchor="middle" font-size="14" letter-spacing="4"
+        font-family="'DejaVu Sans Mono','Courier New',monospace" fill="#7fa8b2">MADE OF PIXELS · MIT LICENCE</text>
+  <text x="600" y="128" text-anchor="middle" font-size="12" letter-spacing="2"
+        font-family="'DejaVu Sans Mono','Courier New',monospace" fill="#3f5f69">Face and art by Shriaman2005 · app and companion by Pixel-Yuvi</text>
+
+  <g fill="#16323b">
+    <rect x="120" y="118" width="4" height="4"/>
+    <rect x="1076" y="118" width="4" height="4"/>
+  </g>
+</svg>

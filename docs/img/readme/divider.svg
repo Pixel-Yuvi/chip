@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="28" viewBox="0 0 1200 28" role="img" aria-label="pixel divider">
+  <rect width="1200" height="28" fill="none"/>
+  <line x1="0" y1="14" x2="1200" y2="14" stroke="#1b3d47" stroke-width="1" stroke-dasharray="2 8"/>
+  <g fill="#16323b">
+    <rect x="120" y="12" width="4" height="4"/>
+    <rect x="320" y="12" width="4" height="4"/>
+    <rect x="520" y="12" width="4" height="4"/>
+    <rect x="920" y="12" width="4" height="4"/>
+    <rect x="1120" y="12" width="4" height="4"/>
+  </g>
+  <rect x="0" y="9" width="10" height="10" fill="#2ee6f2" opacity="0.9">
+    <animate attributeName="x" values="-10;1200" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.08;0.92;1" dur="9s" repeatCount="indefinite"/>
+  </rect>
+</svg>

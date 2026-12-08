@@ -1,6 +1,6 @@
-<p align="center">
-  <img src="docs/img/app-icon.png" width="104" alt="Chip's app icon: pixel eyes on a laptop, with CHIP underneath">
-</p>
+<div align="center">
+  <img src="docs/img/readme/hero.svg" width="100%" alt="Chip: glowing pixel eyes and a big cyan CHIP wordmark on a dark CRT-style screen">
+</div>
 
 <h1 align="center">Chip</h1>
 
@@ -8,6 +8,14 @@
   <b>A pixel-art desk buddy for your phone.</b><br>
   Chip's face as a real Android app — no Termux, no Termux:API, no kiFOSSk, no browser "Install app" step —<br>
   with a Windows companion that links the phone to your laptop.
+</p>
+
+<p align="center">
+  <img alt="Android 7+" src="https://img.shields.io/badge/android-7.0%2B-2ee6f2?style=for-the-badge&labelColor=0b0f12">
+  <img alt="Version 1.3.6" src="https://img.shields.io/badge/version-1.3.6-8ff9ff?style=for-the-badge&labelColor=0b0f12">
+  <img alt="Windows companion" src="https://img.shields.io/badge/windows-.NET%208-2ee6f2?style=for-the-badge&labelColor=0b0f12">
+  <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-8ff9ff?style=for-the-badge&labelColor=0b0f12">
+  <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-2ee6f2?style=for-the-badge&labelColor=0b0f12">
 </p>
 
 <p align="center">
@@ -22,11 +30,7 @@
   <a href="#versions">Versions</a>
 </p>
 
-<p align="center">
-  <img src="docs/img/app-face.png" width="320" alt="Chip on a phone: glowing cyan pixel eyes and a small mouth on a black screen, above the clock, weather and air-quality pill">
-  <br>
-  <sub>The app on a 390 × 844 phone screen: eyes, the clock/weather pill, and the page dots.</sub>
-</p>
+<img src="docs/img/readme/divider.svg" width="100%" alt="">
 
 ## What it is
 
@@ -39,30 +43,50 @@ This repository removes both. It keeps the exact same face page (`phone/www`, co
 never forked) and wraps it in a native Android app that answers the same `/api/*` calls in Java. The result is a
 normal APK you install once, and a normal app icon in your launcher.
 
-- **The face**: glowing pixel eyes that blink, look around and react to taps, on a four-screen swipe deck — face,
-  clock and weather, laptop, timers — with a drawer of apps, toggles and a torch.
-- **Timers**: Pomodoro (with breaks and a daily goal), countdown and stopwatch.
-- **Alerts and speech**: chime, beep, alarm and ping sounds generated from upstream's formulas, torch blinking,
-  spoken reminders, and app-scoped night dimming.
-- **Dictation**: hold the face with two fingers and talk; the words are typed where you ask.
-- **The laptop half**: CPU/RAM/GPU/battery rings, now-playing with media keys, typing along, the audio
-  visualizer, and dictation typed into your laptop — served by upstream's bridge, over your own Wi-Fi.
+<p align="center">
+  <img src="docs/img/app-face.png" width="300" alt="Chip on a phone: glowing cyan pixel eyes and a small mouth on a black screen, above the clock, weather and air-quality pill">
+</p>
+<p align="center">
+  <sub>The app on a 390 × 844 phone screen — eyes, the clock/weather pill, and the page dots.</sub>
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/img/chip-face.gif" width="240" alt="Chip's eyes blinking and looking around"><br><sub>The face</sub></td>
+    <td align="center"><img src="docs/img/chip-cursor-follow.gif" width="240" alt="Chip's eyes following the pointer"><br><sub>Eyes that follow</sub></td>
+    <td align="center"><img src="docs/img/chip-headphones.gif" width="240" alt="Chip wearing headphones"><br><sub>Headphones</sub></td>
+    <td align="center"><img src="docs/img/chip-dictation.gif" width="240" alt="Holding the face with two fingers to dictate"><br><sub>Dictation</sub></td>
+  </tr>
+</table>
+
+## What it does
+
+| | |
+| --- | --- |
+| **A face with a mood** | Glowing pixel eyes that blink, look around and react to taps, on a four-screen swipe deck — face, clock and weather, laptop, timers — with a drawer of apps, toggles and a torch. |
+| **Timers that count** | Pomodoro with breaks and a daily goal, a countdown and a stopwatch, all running on the page's own clock. |
+| **Alerts and speech** | Chime, beep, alarm and ping sounds generated from upstream's formulas, torch blinking, spoken reminders and app-scoped night dimming. |
+| **Dictation** | Hold the face with two fingers and talk; the words are typed where you ask. |
+| **The laptop half** | CPU/RAM/GPU/battery rings, now-playing with media keys, typing along, the audio visualizer and dictation typed into your laptop — served by upstream's bridge, over your own Wi-Fi. |
+| **Normal app behaviour** | A launcher icon, an app-scoped settings screen, crash auto-restart, and nothing running while Chip is closed: no notification, no service, no boot receiver. |
 
 ## What's in the repository
 
 | Folder | What it is |
 | --- | --- |
 | `android/` | The app: Gradle + Java, `com.deskbuddy.chip` 1.3.6, Android 7+ (`minSdk 24`, `targetSdk 34`). Ships the built `Chip-1.3.6-debug.apk`. |
-| `windows/` | `Chip.exe`: a .NET 8 WPF window that runs and supervises `laptop/bridge.py`, publishes it to your Wi-Fi behind a pairing token, and shows the pairing address as a QR code. |
+| `windows/` | `Chip.exe`: a .NET 8 WPF window that runs and supervises `laptop/bridge.py`, opens the bridge's own dashboard inside WebView2, and shows the pairing code as a QR code. |
 | `laptop/`, `phone/` | Upstream DeskBuddy, untouched — so the laptop dashboard's **Update now** keeps working. |
-| `docs/` | Screenshots and images. |
+| `docs/` | Screenshots, the animated README art in `docs/img/readme/`, and `pairing-ideas.md`. |
 | `UPSTREAM-README.md` | The original DeskBuddy README, as it was before this packaging. |
 
 Nothing in `laptop/` or `phone/` is modified: the app and the companion are additions.
 
+<img src="docs/img/readme/divider.svg" width="100%" alt="">
+
 ## Install
 
-1. Download **[`android/Chip-1.3.6-debug.apk`](android/Chip-1.3.6-debug.apk)** (about 300 KB).
+1. Download **[`android/Chip-1.3.6-debug.apk`](android/Chip-1.3.6-debug.apk)** (about 600 KB).
 2. Get it onto the phone — USB, a message to yourself, or serve the folder from your laptop
    (`py -3 -m http.server 8000`, then open `http://<laptop-ip>:8000/` on the phone) — and tap it.
    Allow "install unknown apps" for whatever you opened it from.
@@ -75,6 +99,7 @@ you are away and carry on when you come back. Permissions are asked only when so
 - **Location** — the Wi-Fi name on the status card and the weather place both need it. Deny it and everything
   else works; a place can also be typed in by hand.
 - **Microphone** — the first time you hold the face with two fingers, never before.
+- **Camera** — only the torch, and the QR scanner while you pair the laptop.
 
 Optional: make Chip your home app (Settings → Apps → Default apps → Home app) to use it as a launcher.
 
@@ -87,19 +112,24 @@ pixel boxes, and holds the two things that belong to the phone rather than the l
   press **Use city** instead if you prefer; **Clear** goes back to the place `config.js` ships with. The face
   reloads and fetches the new forecast. With a laptop connected, the dashboard's own place still wins, as
   upstream intends.
-- **Laptop address** — the pairing URL, with **Test** asking the laptop for `/stats` before you save it.
+- **Laptop address** — the pairing URL, with **Test** asking the laptop for `/stats` before you save it, and
+  **Scan QR** to fill it in from the code Chip for Windows shows.
 
 ## Link it to your laptop
 
 Optional, but it is where the laptop screens, music and typing along come from. `laptop/bridge.py` only listens on
 `127.0.0.1:8765`, and this app has no ssh client, so a small proxy on the laptop carries it over your home Wi-Fi.
 
+<p align="center">
+  <img src="docs/img/readme/flow.svg" width="100%" alt="A phone on the left reaches a laptop on the right over the home Wi-Fi with one pairing code">
+</p>
+
 **With the Windows app** (`windows/README.md`):
 
-1. Run `Chip.exe`. It finds the Chip folder (asking once if the exe lives elsewhere), starts the bridge, and shows
-   a pairing address next to a QR code.
-2. On the phone: long-press Chip's icon → **Settings** → **Laptop address** → **scan the QR code** (or paste the
-   address) → **Test** → **Save**.
+1. Run `Chip.exe`. It finds the Chip folder (asking once if the exe lives elsewhere), starts the bridge, opens the
+   dashboard, and has a **Pair phone** button that shows the link as a QR code.
+2. On the phone: long-press Chip's icon → **Settings** → **Scan QR** — the scanner saves the address and the same
+   settings page comes back with it filled in. No camera? Paste the address and press **Test**, then **Save**.
 3. Allow `Chip.exe` through Windows Firewall on private networks when asked, or the phone cannot connect.
 
 **On any other laptop** (`android/README.md`):
@@ -108,15 +138,24 @@ Optional, but it is where the laptop screens, music and typing along come from. 
 python android/bridge-lan.py
 ```
 
-It prints a URL such as `http://192.168.1.5:8766/ab12cd34`; paste that into **Laptop address** → **Test** → **Save**.
+It prints a URL such as `http://192.168.1.5:8766/ab12cd34`; scan its QR code or paste the address into **Laptop
+address** → **Test** → **Save**.
 
 Either way, the token in the path is the whole authorisation — keep it on your own Wi-Fi, and press **New code**
 (or restart the script) if it leaks. Both proxies forward to the same untouched `laptop/bridge.py`.
 
+<p align="center">
+  <img src="docs/img/readme/terminal.svg" width="100%" alt="A terminal: the APK builds, Chip.exe starts, prints its link address and the dashboard URL">
+</p>
+
+<img src="docs/img/readme/divider.svg" width="100%" alt="">
+
 ## Build from source
 
-**Android** — needs JDK 17 and the Android SDK (platform 34, build-tools 34.0.0), with Gradle able to find it
-through `ANDROID_HOME` (or an `android/local.properties` holding `sdk.dir=`):
+<details open>
+<summary><b>Android</b> — JDK 17, Android SDK platform 34, build-tools 34.0.0</summary>
+
+Gradle finds the SDK through `ANDROID_HOME` (or an `android/local.properties` holding `sdk.dir=`):
 
 ```shell
 cd android
@@ -126,8 +165,10 @@ cd android
 The APK lands in `android/app/build/outputs/apk/debug/app-debug.apk`, and the same run refreshes
 `android/Chip-1.3.6-debug.apk` — the file the releases ship. `VERSION` at the repo root sets the app's version
 name, and the face page is copied from `phone/www` into `assets/www` by a Gradle task at build time.
+</details>
 
-**Windows companion** — needs the .NET 8 SDK:
+<details open>
+<summary><b>Windows companion</b> — the .NET 8 SDK</summary>
 
 ```shell
 cd windows
@@ -144,8 +185,10 @@ dotnet publish Chip.Windows -c Release -r win-x64 --self-contained false -p:Publ
 
 The bridge itself needs Python 3.12+ with `psutil` — either from running `Install Chip.cmd` once, or a normal
 Python install with `pip install -r laptop/requirements.txt`.
+</details>
 
-## How it works
+<details>
+<summary><b>How it works</b> — what replaced Termux, line by line</summary>
 
 | Upstream Termux setup | In this app |
 | --- | --- |
@@ -160,14 +203,14 @@ Python install with `pip install -r laptop/requirements.txt`.
 The page, the service worker and every `/api/*` call are exactly upstream's, so the app and the Termux setup stay
 in sync. Details and the differences from the Termux version are in [`android/README.md`](android/README.md) and
 [`windows/README.md`](windows/README.md).
+</details>
 
 ## Privacy
 
 No accounts, no analytics, no telemetry. The app talks to the network only for the laptop link when you set one up;
 the face's weather and air-quality strip is upstream's own public weather lookup. Location permission is used to
 read the Wi-Fi name and to find your weather place and for nothing else, the microphone opens only while you
-dictate, and the camera permission is
-for the torch only — the app never opens a camera preview. Settings stay on the device
+dictate, and the camera is only the torch plus the QR scanner while you pair. Settings stay on the device
 (`%APPDATA%\Chip\windows.json` on the laptop, shared preferences on the phone).
 
 ## Versions
@@ -177,10 +220,15 @@ for the torch only — the app never opens a camera preview. Settings stay on th
 - **v1** (tag [`v1`](https://github.com/Pixel-Yuvi/chip/releases/tag/v1)) — the first complete build of the same
   app and companion.
 
-What changed between them: [`CHANGELOG.md`](CHANGELOG.md).
+What changed between them: [`CHANGELOG.md`](CHANGELOG.md). Pairing ideas still open:
+[`docs/pairing-ideas.md`](docs/pairing-ideas.md).
 
 ## Credits and licence
 
 Chip is [DeskBuddy](https://github.com/Shriaman2005/deskbuddy) by **Shriaman2005** — the face, the art, the laptop
 bridge and the phone page are theirs, under the MIT licence in [`LICENSE`](LICENSE). This repository adds the
 Android app in `android/` and the Windows companion in `windows/`, and leaves the upstream files untouched.
+
+<p align="center">
+  <img src="docs/img/readme/footer.svg" width="100%" alt="Chip asleep — made of pixels, MIT licence">
+</p>

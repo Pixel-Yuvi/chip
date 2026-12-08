@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="300" viewBox="0 0 1100 300" role="img" aria-label="The phone reaches the laptop bridge over the home Wi-Fi with one pairing code">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1016"/>
+      <stop offset="1" stop-color="#05090c"/>
+    </linearGradient>
+    <filter id="glow2" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2ee6f2" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#2ee6f2" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#2ee6f2" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="300" rx="18" fill="url(#bg2)"/>
+  <rect x="1" y="1" width="1098" height="298" rx="18" fill="none" stroke="#1b3d47"/>
+
+  <g font-family="'DejaVu Sans Mono','Courier New',monospace">
+    <!-- phone -->
+    <g>
+      <rect x="70" y="46" width="176" height="212" rx="22" fill="#0b1a20" stroke="#2c5561" stroke-width="2"/>
+      <rect x="84" y="66" width="148" height="172" rx="10" fill="#04090c" stroke="#123039"/>
+      <g fill="#2ee6f2">
+        <rect x="120" y="126" width="30" height="26" rx="3"/>
+        <rect x="166" y="126" width="30" height="26" rx="3"/>
+      </g>
+      <g fill="#2ee6f2" opacity="0.5" filter="url(#glow2)">
+        <rect x="120" y="126" width="30" height="26" rx="3"/>
+        <rect x="166" y="126" width="30" height="26" rx="3"/>
+      </g>
+      <rect x="120" y="170" width="76" height="5" rx="2" fill="#1e414c"/>
+      <rect x="120" y="182" width="52" height="5" rx="2" fill="#1e414c"/>
+      <circle cx="158" cy="54" r="3" fill="#1e414c"/>
+      <text x="158" y="284" text-anchor="middle" font-size="14" letter-spacing="2" fill="#7fa8b2">PHONE · CHIP</text>
+    </g>
+
+    <!-- laptop -->
+    <g>
+      <rect x="854" y="58" width="196" height="140" rx="10" fill="#0b1a20" stroke="#2c5561" stroke-width="2"/>
+      <rect x="866" y="72" width="172" height="112" rx="4" fill="#04090c" stroke="#123039"/>
+      <g fill="#1e414c">
+        <rect x="880" y="86" width="144" height="8" rx="2"/>
+        <rect x="880" y="102" width="96" height="8" rx="2"/>
+        <rect x="880" y="118" width="120" height="8" rx="2"/>
+      </g>
+      <rect x="880" y="146" width="60" height="20" rx="3" fill="#2ee6f2" opacity="0.75">
+        <animate attributeName="opacity" values="0.75;0.3;0.75" dur="3.2s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="807" y="198" width="290" height="12" rx="6" fill="#123039"/>
+      <rect x="885" y="210" width="134" height="6" rx="3" fill="#0d2229"/>
+      <text x="952" y="284" text-anchor="middle" font-size="14" letter-spacing="2" fill="#7fa8b2">LAPTOP · BRIDGE</text>
+    </g>
+
+    <!-- the wire -->
+    <line x1="246" y1="130" x2="854" y2="130" stroke="url(#wire)" stroke-width="2" stroke-dasharray="8 10">
+      <animate attributeName="stroke-dashoffset" values="0;-36" dur="1.6s" repeatCount="indefinite"/>
+    </line>
+    <text x="550" y="112" text-anchor="middle" font-size="13" letter-spacing="3" fill="#5f8b96">YOUR OWN WI-FI</text>
+    <text x="550" y="160" text-anchor="middle" font-size="15" letter-spacing="1" fill="#9fd8e0">one pairing code: /ab12cd34</text>
+
+    <!-- packets -->
+    <g fill="#8ff9ff">
+      <circle cx="0" cy="0" r="4">
+        <animateMotion dur="3s" repeatCount="indefinite" path="M250,130 L850,130"/>
+        <animate attributeName="opacity" values="0;1;1;0" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="4">
+        <animateMotion dur="3s" begin="-1s" repeatCount="indefinite" path="M250,130 L850,130"/>
+        <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="-1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="4">
+        <animateMotion dur="3s" begin="-2s" repeatCount="indefinite" path="M250,130 L850,130"/>
+        <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="-2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  </g>
+</svg>
