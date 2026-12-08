@@ -11,11 +11,11 @@
 </p>
 
 <p align="center">
-  <img alt="Android 7+" src="https://img.shields.io/badge/android-7.0%2B-2ee6f2?style=for-the-badge&labelColor=0b0f12">
-  <img alt="Version 1.3.6" src="https://img.shields.io/badge/version-1.3.6-8ff9ff?style=for-the-badge&labelColor=0b0f12">
-  <img alt="Windows companion" src="https://img.shields.io/badge/windows-.NET%208-2ee6f2?style=for-the-badge&labelColor=0b0f12">
-  <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-8ff9ff?style=for-the-badge&labelColor=0b0f12">
-  <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-2ee6f2?style=for-the-badge&labelColor=0b0f12">
+  <img alt="Android 7+" src="https://img.shields.io/badge/android-7.0%2B-0a6673?style=for-the-badge&labelColor=0b1f24">
+  <img alt="Version 1.3.6" src="https://img.shields.io/badge/version-1.3.6-0a6673?style=for-the-badge&labelColor=0b1f24">
+  <img alt="Windows companion" src="https://img.shields.io/badge/windows-.NET%208-0a6673?style=for-the-badge&labelColor=0b1f24">
+  <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0a6673?style=for-the-badge&labelColor=0b1f24">
+  <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-0a6673?style=for-the-badge&labelColor=0b1f24">
 </p>
 
 <p align="center">
@@ -52,10 +52,12 @@ normal APK you install once, and a normal app icon in your launcher.
 
 <table align="center">
   <tr>
-    <td align="center"><img src="docs/img/chip-face.gif" width="240" alt="Chip's eyes blinking and looking around"><br><sub>The face</sub></td>
-    <td align="center"><img src="docs/img/chip-cursor-follow.gif" width="240" alt="Chip's eyes following the pointer"><br><sub>Eyes that follow</sub></td>
-    <td align="center"><img src="docs/img/chip-headphones.gif" width="240" alt="Chip wearing headphones"><br><sub>Headphones</sub></td>
-    <td align="center"><img src="docs/img/chip-dictation.gif" width="240" alt="Holding the face with two fingers to dictate"><br><sub>Dictation</sub></td>
+    <td align="center"><img src="docs/img/chip-face.gif" height="132" alt="Chip's eyes blinking and looking around"><br><sub>The face</sub></td>
+    <td align="center"><img src="docs/img/chip-cursor-follow.gif" height="132" alt="Chip's eyes following the pointer"><br><sub>Eyes that follow</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/img/chip-headphones.gif" height="132" alt="Chip wearing headphones"><br><sub>Headphones</sub></td>
+    <td align="center"><img src="docs/img/chip-dictation.gif" height="132" alt="Holding the face with two fingers to dictate"><br><sub>Dictation</sub></td>
   </tr>
 </table>
 

@@ -11,7 +11,7 @@
     </radialGradient>
     <linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2ee6f2" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#2ee6f2" stop-opacity="0.14"/>
+      <stop offset="0.5" stop-color="#2ee6f2" stop-opacity="0.07"/>
       <stop offset="1" stop-color="#2ee6f2" stop-opacity="0"/>
     </linearGradient>
     <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
@@ -74,16 +74,16 @@
       <text x="600" y="278" font-size="116" font-weight="bold" fill="#f2fdff" letter-spacing="10">CHIP</text>
     </g>
 
-    <text x="600" y="308" text-anchor="middle" font-size="16" letter-spacing="5"
+    <text x="600" y="310" text-anchor="middle" font-size="20" letter-spacing="6"
           font-family="'DejaVu Sans Mono','Courier New',monospace" fill="#8fb3bd">
       A PIXEL DESK BUDDY FOR YOUR PHONE
     </text>
 
     <!-- status strip -->
-    <g font-family="'DejaVu Sans Mono','Courier New',monospace" font-size="13" fill="#5f8b96" letter-spacing="1">
-      <text x="60" y="48">ANDROID 7+</text>
-      <text x="600" y="48" text-anchor="middle">NO TERMUX · NO KIOSK BROWSER</text>
-      <text x="1140" y="48" text-anchor="end">WINDOWS LINK</text>
+    <g font-family="'DejaVu Sans Mono','Courier New',monospace" font-size="15" fill="#7fa8b2" letter-spacing="1">
+      <text x="60" y="50">ANDROID 7+</text>
+      <text x="600" y="50" text-anchor="middle">NO TERMUX · NO KIOSK BROWSER</text>
+      <text x="1140" y="50" text-anchor="end">WINDOWS LINK</text>
     </g>
     <g fill="#2ee6f2">
       <circle cx="44" cy="43" r="3">
@@ -95,8 +95,8 @@
     </g>
 
     <!-- one slow sweep, like an old screen -->
-    <rect x="0" y="-60" width="1200" height="60" fill="url(#sweep)">
-      <animate attributeName="y" values="-60;340" dur="7.5s" repeatCount="indefinite"/>
+    <rect x="0" y="-44" width="1200" height="44" fill="url(#sweep)">
+      <animate attributeName="y" values="-44;340" dur="7.5s" repeatCount="indefinite"/>
     </rect>
   </g>
 

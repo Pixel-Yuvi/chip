@@ -1,15 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="28" viewBox="0 0 1200 28" role="img" aria-label="pixel divider">
-  <rect width="1200" height="28" fill="none"/>
-  <line x1="0" y1="14" x2="1200" y2="14" stroke="#1b3d47" stroke-width="1" stroke-dasharray="2 8"/>
-  <g fill="#16323b">
-    <rect x="120" y="12" width="4" height="4"/>
-    <rect x="320" y="12" width="4" height="4"/>
-    <rect x="520" y="12" width="4" height="4"/>
-    <rect x="920" y="12" width="4" height="4"/>
-    <rect x="1120" y="12" width="4" height="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="48" viewBox="0 0 1200 48" role="img" aria-label="pixel divider">
+  <defs>
+    <filter id="dglow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+  <line x1="0" y1="24" x2="1200" y2="24" stroke="#2c4f5b" stroke-width="2" stroke-dasharray="3 10"/>
+  <g fill="#2c4f5b">
+    <rect x="150" y="20" width="8" height="8"/>
+    <rect x="450" y="20" width="8" height="8"/>
+    <rect x="750" y="20" width="8" height="8"/>
+    <rect x="1050" y="20" width="8" height="8"/>
   </g>
-  <rect x="0" y="9" width="10" height="10" fill="#2ee6f2" opacity="0.9">
-    <animate attributeName="x" values="-10;1200" dur="9s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.08;0.92;1" dur="9s" repeatCount="indefinite"/>
-  </rect>
+  <g>
+    <rect x="0" y="14" width="20" height="20" fill="#2ee6f2" opacity="0.55" filter="url(#dglow)">
+      <animate attributeName="x" values="-20;1200" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.55;0.55;0" keyTimes="0;0.06;0.94;1" dur="9s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="0" y="16" width="16" height="16" fill="#8ff9ff">
+      <animate attributeName="x" values="-20;1200" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.94;1" dur="9s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 </svg>

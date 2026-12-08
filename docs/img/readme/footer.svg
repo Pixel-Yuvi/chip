@@ -14,6 +14,7 @@
 
   <!-- sleeping eyes: thin lines that breathe -->
   <g fill="#2ee6f2">
+    <animate attributeName="opacity" values="0.7;1;0.7" dur="3.4s" repeatCount="indefinite"/>
     <rect x="548" y="52" width="34" height="5" rx="2">
       <animate attributeName="height" values="5;5;14;5;5" keyTimes="0;0.8;0.86;0.92;1" dur="5.5s" repeatCount="indefinite"/>
     </rect>
