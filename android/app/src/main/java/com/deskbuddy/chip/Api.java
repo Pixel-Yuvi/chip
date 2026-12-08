@@ -150,7 +150,10 @@ final class Api {
                 intent = new Intent(DownloadManager.ACTION_VIEW_DOWNLOADS);
                 break;
             case "settings":
-                intent = new Intent(Settings.ACTION_SETTINGS);
+                intent = new Intent(ctx, com.deskbuddy.chip.SettingsActivity.class);
+                break;
+            case "scan":
+                intent = new Intent(ctx, com.deskbuddy.chip.QrScanActivity.class);
                 break;
             case "home":
                 intent = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);

@@ -29,10 +29,11 @@
   <section class="card">
     <h2>Laptop</h2>
     <p class="note">Only needed for laptop stats, music, typing along and dictation into the laptop. Run Chip for Windows
-      (or <code>python android/bridge-lan.py</code>), then paste the address it shows.</p>
+      (or <code>python android/bridge-lan.py</code>), then scan its QR code — or paste the address it shows.</p>
     <div class="row"><input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
         placeholder="http://192.168.1.5:8766/ab12cd34"></div>
     <div class="row">
+      <button id="scan">Scan QR</button>
       <button id="test">Test</button>
       <button id="save" class="primary">Save</button>
     </div>
@@ -117,6 +118,13 @@
     if (!answer) return note($("place-note"), "Could not clear that.", "bad");
     note($("place-note"), "Back to the face page's own place.", "good");
     refresh();
+  });
+
+  $("scan").addEventListener("click", async () => {
+    // Chip for Windows shows this code; scanning it fills in the address below.
+    try {
+      await fetch("/api/launch?app=scan", { method: "POST", cache: "no-store" });
+    } catch (e) { /* the scanner opens over this page */ }
   });
 
   $("test").addEventListener("click", async () => {

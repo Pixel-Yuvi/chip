@@ -12,4 +12,16 @@
             android:targetClass="com.deskbuddy.chip.SettingsActivity"
             android:targetPackage="com.deskbuddy.chip" />
     </shortcut>
+    <!-- Pair instantly: scan the QR code Chip for Windows shows. -->
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="scan"
+        android:shortcutLongLabel="@string/scan"
+        android:shortcutShortLabel="@string/scan">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetClass="com.deskbuddy.chip.QrScanActivity"
+            android:targetPackage="com.deskbuddy.chip" />
+    </shortcut>
 </shortcuts>

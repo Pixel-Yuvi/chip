@@ -11,6 +11,13 @@ Two tags are published. **`v2` is the stable one — use it.**
 - **Weather place** can be set on the phone: **Use my location** (a fix from the phone's providers, town name from
   Geocoder) or a typed city (Open-Meteo geocoding); **Clear** returns to `config.js`. The app patches the place
   into the `config.js` it serves to the untouched face page and reloads it.
+- **Chip for Windows is the dashboard**: the old cards-and-console window is gone; the app opens the bridge's own
+  dashboard in WebView2 at `http://127.0.0.1:8765/`, so every dashboard page and route works as it does in a
+  browser. The one piece of chrome is **Pair phone**, which shows the LAN link as a QR code (with Copy and
+  Close), and the window stays usable in `--headless` mode.
+- **The phone can scan that code**: `QrScanActivity` (ZXing core, camera preview, no Play Services) saves the
+  address the QR carries and returns to the page underneath — the same settings page, reloaded with the new
+  address, never a second copy on top of it. Reached from Settings' **Scan QR** button or the launcher shortcut.
 - Permissions: `ACCESS_COARSE_LOCATION` added; `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `WAKE_LOCK`,
   `RECEIVE_BOOT_COMPLETED`, `POST_NOTIFICATIONS` and `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` removed.
 

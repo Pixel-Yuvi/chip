@@ -14,13 +14,15 @@ import android.widget.TextView;
 /**
  * Chip's own settings: the laptop link and the weather place. It is a page on the app's own server, so it
  * uses the very same font, palette and pixel boxes as the face instead of a second, foreign-looking screen.
- * Reached from the launcher: long-press Chip, then Settings.
+ * Reached from the launcher shortcut or Chip's own app drawer.
  */
 public final class SettingsActivity extends Activity {
 
     private static final String PAGE = "http://127.0.0.1:" + HttpServer.PORT + "/settings.html";
 
     private WebView web;
+    /** Set while this page is left behind (for the QR scanner), so coming back shows the saved values. */
+    private boolean away;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -28,6 +30,22 @@ public final class SettingsActivity extends Activity {
         String failure = ChipApp.get().startServer();
         if (failure == null) showSettings();
         else showProblem(failure);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Back from the scanner: this same page, now showing the address it just saved.
+        if (away) {
+            away = false;
+            if (web != null) web.reload();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        away = web != null;
+        super.onPause();
     }
 
     private void showSettings() {

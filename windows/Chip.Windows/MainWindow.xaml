@@ -1,140 +1,67 @@
 <Window x:Class="ChipDesktop.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
         Title="Chip"
-        Height="680" Width="760" MinHeight="580" MinWidth="620"
+        Height="860" Width="1320"
+        MinHeight="520" MinWidth="880"
         WindowStartupLocation="CenterScreen"
-        Background="#0B0F12" Foreground="#E8F4F6" Icon="chip.ico"
-        FontFamily="Segoe UI" FontSize="13">
-    <Window.Resources>
-        <SolidColorBrush x:Key="Panel" Color="#121A1F"/>
-        <SolidColorBrush x:Key="PanelEdge" Color="#1E2B33"/>
-        <SolidColorBrush x:Key="Muted" Color="#7F9AA3"/>
-        <SolidColorBrush x:Key="Accent" Color="#2EE6F2"/>
-        <Style TargetType="TextBlock">
-            <Setter Property="TextWrapping" Value="Wrap"/>
-        </Style>
-        <Style x:Key="Card" TargetType="Border">
-            <Setter Property="Background" Value="{StaticResource Panel}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource PanelEdge}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="10"/>
-            <Setter Property="Padding" Value="14"/>
-        </Style>
-        <Style x:Key="Ghost" TargetType="Button">
-            <Setter Property="Background" Value="#1A252C"/>
-            <Setter Property="Foreground" Value="#E8F4F6"/>
-            <Setter Property="BorderBrush" Value="#2A3A44"/>
-            <Setter Property="Padding" Value="12,6"/>
-            <Setter Property="Cursor" Value="Hand"/>
-        </Style>
-        <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource Ghost}">
-            <Setter Property="Background" Value="#12424A"/>
-            <Setter Property="BorderBrush" Value="#1E6E7A"/>
-            <Setter Property="Foreground" Value="#BFF7FC"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-        </Style>
-    </Window.Resources>
+        Background="#000000" Foreground="#F3F3F3"
+        Icon="chip.ico"
+        FontFamily="Segoe UI" FontSize="14">
 
-    <Grid Margin="20">
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0">
-            <TextBlock Text="Chip" FontSize="28" FontWeight="SemiBold"/>
-            <TextBlock Foreground="{StaticResource Muted}" Margin="0,2,0,0"
-                       Text="Windows companion — your phone shows the face, this PC feeds it."/>
-        </StackPanel>
-
-        <UniformGrid Grid.Row="1" Columns="2" Margin="0,16,0,0">
-            <Border Style="{StaticResource Card}" Margin="0,0,6,0">
-                <StackPanel>
-                    <TextBlock Text="LAPTOP BRIDGE" Foreground="{StaticResource Muted}" FontSize="10" FontWeight="SemiBold"/>
-                    <TextBlock x:Name="BridgeState" Text="Offline" FontSize="18" FontWeight="SemiBold" Margin="0,4,0,0"/>
-                    <TextBlock x:Name="BridgeDetail" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,0"/>
-                </StackPanel>
-            </Border>
-            <Border Style="{StaticResource Card}" Margin="6,0,0,0">
-                <StackPanel>
-                    <TextBlock Text="PHONE LINK" Foreground="{StaticResource Muted}" FontSize="10" FontWeight="SemiBold"/>
-                    <TextBlock x:Name="PhoneState" Text="Off" FontSize="18" FontWeight="SemiBold" Margin="0,4,0,0"/>
-                    <TextBlock x:Name="PhoneDetail" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,0"/>
-                </StackPanel>
-            </Border>
-        </UniformGrid>
-
-        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,12,0,0">
+        <!-- The only chrome: the pairing button. Everything else is the dashboard itself. -->
+        <Border Grid.Row="0" Background="#000000" BorderBrush="#1D1D1D" BorderThickness="0,0,0,1"
+                Padding="16,8">
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Margin="0,0,16,0">
-                <TextBlock Text="Connect your phone" FontSize="15" FontWeight="SemiBold"/>
-                <TextBlock Foreground="{StaticResource Muted}" Margin="0,4,0,10"
-                           Text="In Chip on the phone: long-press its icon, open Settings, then scan this code or paste the address."/>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBox x:Name="UrlBox" IsReadOnly="True" VerticalContentAlignment="Center"
-                             Background="#0A1114" Foreground="{StaticResource Accent}" BorderBrush="#1E3A42"
-                             Padding="8,7" FontFamily="Consolas" FontSize="14"/>
-                    <Button x:Name="CopyButton" Grid.Column="1" Content="Copy" Style="{StaticResource Primary}"
-                            Margin="8,0,0,0" Click="OnCopy"/>
-                </Grid>
-                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                    <TextBlock Text="Port" VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
-                    <TextBox x:Name="PortBox" Width="72" Margin="8,0,16,0" Padding="6,5" VerticalContentAlignment="Center"
-                             Background="#0A1114" BorderBrush="#1E3A42" Foreground="#E8F4F6"/>
-                    <CheckBox x:Name="LanBox" Content="Allow this Wi-Fi" Foreground="#CFE3E8" VerticalAlignment="Center"/>
-                    <Button x:Name="NewCodeButton" Content="New code" Style="{StaticResource Ghost}" Margin="14,0,0,0" Click="OnNewCode"/>
-                    <Button x:Name="ApplyButton" Content="Apply" Style="{StaticResource Primary}" Margin="8,0,0,0" Click="OnApply"/>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Chip" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock Text="dashboard" Foreground="#8E8E8E" FontSize="12" Margin="10,0,0,0"
+                               VerticalAlignment="Center"/>
                 </StackPanel>
-                <TextBlock x:Name="LinkNote" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,10,0,0"/>
-                </StackPanel>
+                <Button Content="Pair phone"
+                        HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Padding="14,6" BorderThickness="0" Cursor="Hand"
+                        Background="#2EE6F2" Foreground="#000000"
+                        FontWeight="SemiBold" Click="OnPair"/>
+            </Grid>
+        </Border>
 
-                <Border Grid.Column="1" Background="White" CornerRadius="8" Padding="8,8,8,6"
-                        VerticalAlignment="Top" BorderBrush="#2A3A44" BorderThickness="1">
-                    <StackPanel>
-                        <Image x:Name="QrImage" Stretch="None" HorizontalAlignment="Center"
+        <!-- The whole app: the same dashboard Chrome opened, at its own origin. -->
+        <wv2:WebView2 x:Name="Dash" Grid.Row="1"/>
+
+        <!-- Pairing sheet. WebView2 is a native child window, so it is hidden while this sheet is up. -->
+        <Border x:Name="PairSheet" Grid.Row="0" Grid.RowSpan="2" Visibility="Collapsed" Background="#F2000000">
+            <Border Background="#0B0B0B" BorderBrush="#2E2E2E" BorderThickness="1" CornerRadius="14"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Padding="28" MaxWidth="440">
+                <StackPanel>
+                    <TextBlock Text="Pair your phone" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock Foreground="#8E8E8E" TextWrapping="Wrap" Margin="0,0,0,16"
+                               Text="Open Chip on the phone, long-press its icon → Settings → Scan QR. Both devices must be on the same Wi-Fi."/>
+
+                    <Border Background="#FFFFFF" CornerRadius="8" Padding="12" HorizontalAlignment="Center">
+                        <Image x:Name="PairQr" Width="260" Height="260"
                                RenderOptions.BitmapScalingMode="NearestNeighbor"/>
-                        <TextBlock Text="Scan to pair" Foreground="#0B0F12" FontSize="10"
-                                   HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                    </Border>
+
+                    <TextBlock x:Name="PairUrl" Foreground="#2EE6F2" FontFamily="Consolas" FontSize="12"
+                               TextWrapping="Wrap" TextAlignment="Center" Margin="0,14,0,0"/>
+                    <TextBlock x:Name="PairHint" Foreground="#8E8E8E" FontSize="12"
+                               TextWrapping="Wrap" TextAlignment="Center" Margin="0,10,0,0"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                        <Button Content="Copy address" Click="OnCopy" Padding="14,8" Margin="0,0,8,0"/>
+                        <Button Content="Close" Click="OnClosePair" Padding="14,8"/>
                     </StackPanel>
-                </Border>
-            </Grid>
+                </StackPanel>
+            </Border>
         </Border>
-
-        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,12,0,0">
-            <Button x:Name="BridgeButton" Content="Start bridge" Style="{StaticResource Ghost}" Click="OnBridgeToggle"/>
-            <Button x:Name="DashboardButton" Content="Open dashboard" Style="{StaticResource Primary}" Margin="8,0,0,0" Click="OnDashboard"/>
-            <Button x:Name="RestartButton" Content="Restart bridge" Style="{StaticResource Ghost}" Margin="8,0,0,0" Click="OnRestart"/>
-            <Button x:Name="FolderButton" Content="Choose Chip folder…" Style="{StaticResource Ghost}" Margin="8,0,0,0" Visibility="Collapsed" Click="OnChooseFolder"/>
-        </StackPanel>
-
-        <Border Grid.Row="4" Style="{StaticResource Card}" Margin="0,12,0,0">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-                <TextBlock Text="LOG" Foreground="{StaticResource Muted}" FontSize="10" FontWeight="SemiBold"/>
-                <TextBox x:Name="LogBox" Grid.Row="1" Margin="0,8,0,0" IsReadOnly="True" AcceptsReturn="True"
-                         TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
-                         Background="#080D10" BorderBrush="#16232A" Foreground="#9FB6BE"
-                         FontFamily="Consolas" FontSize="11" Padding="8"/>
-            </Grid>
-        </Border>
-
-        <TextBlock x:Name="FooterNote" Grid.Row="5" Foreground="{StaticResource Muted}" FontSize="11" Margin="2,10,0,0"
-                   Text="Only a device with the code can reach this PC's bridge. Nothing in laptop/ or phone/ is changed."/>
     </Grid>
 </Window>

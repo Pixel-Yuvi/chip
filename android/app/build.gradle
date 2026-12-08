@@ -39,6 +39,11 @@ android {
     }
 }
 
+dependencies {
+    // The settings page's Scan QR button: pure-Java decoding of the camera frames, no Google Play services.
+    implementation 'com.google.zxing:core:3.5.3'
+}
+
 // The face page stays upstream's: copy phone/www in at build time instead of forking it.
 def syncWww = tasks.register('syncWww', Copy) {
     def out = new File(buildDir, 'generated/assets/www')

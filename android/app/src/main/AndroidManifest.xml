@@ -37,12 +37,6 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Optional: pick Chip as the home app, the way kiFOSSk used to be. -->
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.HOME" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
             <!-- Long-press the Chip icon in the launcher → Settings. -->
             <meta-data
                 android:name="android.app.shortcuts"
@@ -56,5 +50,14 @@
             android:exported="true"
             android:label="@string/settings"
             android:theme="@android:style/Theme.Material.NoActionBar" />
+
+        <!-- The settings page opens this to scan Chip for Windows' pairing code. -->
+        <activity
+            android:name=".QrScanActivity"
+            android:exported="false"
+            android:label="@string/scan"
+            android:screenOrientation="portrait"
+            android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" />
     </application>
+
 </manifest>
