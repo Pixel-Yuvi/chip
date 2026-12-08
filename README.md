@@ -5,12 +5,18 @@
 <h1 align="center">Chip</h1>
 
 <p align="center">
-  <b>A pixel-art desk buddy for your phone.</b><br>
-  Chip's face as a real Android app — no Termux, no Termux:API, no kiFOSSk, no browser "Install app" step —<br>
+  <b>The Android revival of DeskBuddy — same face, same pack, now an app you install.</b><br>
+  A pixel-art desk buddy for your phone: no Termux, no Termux:API, no kiFOSSk, no browser "Install app" step —<br>
   with a Windows companion that links the phone to your laptop.
 </p>
 
 <p align="center">
+  <sub>Face, art, bridge and dashboard by <a href="https://github.com/Shriaman2005">Aman Shrivastava</a> ·
+  revived as a real Android app by <a href="https://github.com/Pixel-Yuvi">Pixel-Yuvi</a></sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Shriaman2005/deskbuddy"><img alt="A revival of DeskBuddy, by Aman Shrivastava" src="https://img.shields.io/badge/original-DeskBuddy%20by%20Aman%20Shrivastava-0a6673?style=for-the-badge&labelColor=0b1f24"></a>
   <img alt="Android 7+" src="https://img.shields.io/badge/android-7.0%2B-0a6673?style=for-the-badge&labelColor=0b1f24">
   <img alt="Version 1.3.6" src="https://img.shields.io/badge/version-1.3.6-0a6673?style=for-the-badge&labelColor=0b1f24">
   <img alt="Windows companion" src="https://img.shields.io/badge/windows-.NET%208-0a6673?style=for-the-badge&labelColor=0b1f24">
@@ -28,13 +34,24 @@
   <a href="#build-from-source">Build</a>
   &nbsp;·&nbsp;
   <a href="#versions">Versions</a>
+  &nbsp;·&nbsp;
+  <a href="#the-original-and-the-credit">Credits</a>
+</p>
+
+<p align="center">
+  Like Chip? <a href="https://github.com/Shriaman2005/deskbuddy"><strong>Give Aman's original a ⭐</strong></a>
+  — the face, the motion, the bridge and the dashboard are his work.
+</p>
+
+<p align="center">
+  <img src="docs/img/chip-tabs.gif" width="80%" alt="Chip types, bobs to music with headphones, then shows the LED visualizer, clock, laptop stats and Pomodoro timer">
 </p>
 
 <img src="docs/img/readme/divider.svg" width="100%" alt="">
 
 ## What it is
 
-Chip is the face from [DeskBuddy](https://github.com/Shriaman2005/deskbuddy) — the pixel-art buddy with
+Chip is the face from [DeskBuddy](https://github.com/Shriaman2005/deskbuddy) by **Aman Shrivastava** — the pixel-art buddy with
 blinking eyes, a clock, laptop stats, music controls, timers and alerts. Upstream, getting it onto a phone takes
 kiFOSSk as a kiosk browser plus Termux with Termux:API for the things a web page cannot do by itself (torch,
 speech, battery, notifications).
@@ -52,14 +69,58 @@ normal APK you install once, and a normal app icon in your launcher.
 
 <table align="center">
   <tr>
-    <td align="center"><img src="docs/img/chip-face.gif" height="132" alt="Chip's eyes blinking and looking around"><br><sub>The face</sub></td>
-    <td align="center"><img src="docs/img/chip-cursor-follow.gif" height="132" alt="Chip's eyes following the pointer"><br><sub>Eyes that follow</sub></td>
+    <th width="50%" align="center">Typing along</th>
+    <th width="50%" align="center">Headphones while music plays</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/img/chip-headphones.gif" height="132" alt="Chip wearing headphones"><br><sub>Headphones</sub></td>
-    <td align="center"><img src="docs/img/chip-dictation.gif" height="132" alt="Holding the face with two fingers to dictate"><br><sub>Dictation</sub></td>
+    <td align="center"><img src="docs/img/chip-typing.gif" alt="Chip typing along with the laptop"></td>
+    <td align="center"><img src="docs/img/chip-headphones.gif" alt="Chip bobbing to music with headphones on"></td>
+  </tr>
+  <tr>
+    <th width="50%" align="center">Clock &amp; weather</th>
+    <th width="50%" align="center">Laptop stats and music</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/img/clock.png" alt="Clock and weather screen"></td>
+    <td align="center"><img src="docs/img/laptop.png" alt="Laptop stats and music screen"></td>
+  </tr>
+  <tr>
+    <th width="50%" align="center">Pomodoro timer</th>
+    <th width="50%" align="center">Music visualizer</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/img/timer.png" alt="Pomodoro timer screen"></td>
+    <td align="center"><img src="docs/img/chip-visualizer.gif" alt="Chip's music visualizer cycling through its styles"></td>
+  </tr>
+  <tr>
+    <th width="50%" align="center">Voice dictation</th>
+    <th width="50%" align="center">Eyes follow the cursor</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/img/chip-dictation.gif" alt="After a two-finger hold, the dictated sentence is typed into the laptop"></td>
+    <td align="center"><img src="docs/img/chip-cursor-follow.gif" alt="Chip's eyes track the mouse pointer"></td>
   </tr>
 </table>
+
+## The original, and the credit
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="laptop/logo/chip-dark.png">
+    <img src="laptop/logo/chip-light.png" width="120" alt="Chip's logo, drawn by Aman Shrivastava">
+  </picture>
+</p>
+
+Chip is [DeskBuddy](https://github.com/Shriaman2005/deskbuddy) by **Aman Shrivastava**
+([@Shriaman2005](https://github.com/Shriaman2005)), and it shipped first. The pixel face and its whole motion pack,
+the laptop bridge, the dashboard, the skins, the sounds — all his work, MIT licensed. This repository only adds the
+Android app and the Windows companion around it, leaves `phone/` and `laptop/` untouched, and keeps his name on the
+face it draws. If the revival is useful to you, star his repository first: that is where the soul of Chip lives.
+
+- Original project: [Shriaman2005/deskbuddy](https://github.com/Shriaman2005/deskbuddy)
+- His README, kept exactly as it was: [`UPSTREAM-README.md`](UPSTREAM-README.md)
+- Licence: MIT © 2026 Aman Shrivastava, in [`LICENSE`](LICENSE)
+- What this revival added: [`CHANGELOG.md`](CHANGELOG.md) and [`docs/pairing-ideas.md`](docs/pairing-ideas.md)
 
 ## What it does
 
@@ -227,9 +288,12 @@ What changed between them: [`CHANGELOG.md`](CHANGELOG.md). Pairing ideas still o
 
 ## Credits and licence
 
-Chip is [DeskBuddy](https://github.com/Shriaman2005/deskbuddy) by **Shriaman2005** — the face, the art, the laptop
-bridge and the phone page are theirs, under the MIT licence in [`LICENSE`](LICENSE). This repository adds the
-Android app in `android/` and the Windows companion in `windows/`, and leaves the upstream files untouched.
+Chip is [DeskBuddy](https://github.com/Shriaman2005/deskbuddy) by **Aman Shrivastava**
+([@Shriaman2005](https://github.com/Shriaman2005)) — the face, the art, the laptop bridge and the phone page are
+his, under the MIT licence in [`LICENSE`](LICENSE) © 2026 Aman Shrivastava. This repository adds the Android app in
+`android/` and the Windows companion in `windows/`, and leaves the upstream files untouched. His art was designed
+in Claude Design; the pixel font is VT323, weather and air quality come from [Open-Meteo](https://open-meteo.com/),
+and speech from [whisper.cpp](https://github.com/ggml-org/whisper.cpp).
 
 <p align="center">
   <img src="docs/img/readme/footer.svg" width="100%" alt="Chip asleep — made of pixels, MIT licence">
