@@ -17,7 +17,7 @@
   <rect width="1100" height="300" rx="18" fill="url(#bg2)"/>
   <rect x="1" y="1" width="1098" height="298" rx="18" fill="none" stroke="#1b3d47"/>
 
-  <g font-family="'DejaVu Sans Mono','Courier New',monospace">
+  <g font-family="monospace">
     <!-- phone -->
     <g>
       <rect x="70" y="46" width="176" height="212" rx="22" fill="#0b1a20" stroke="#2c5561" stroke-width="2"/>

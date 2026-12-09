@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/img/app-icon.png" width="120" height="120" alt="Chip: a pixel face in a phone frame, on a black rounded icon">
+  <img src="docs/img/readme/hero.svg" width="100%" alt="Chip: glowing pixel eyes and a big cyan CHIP wordmark on a dark CRT-style screen">
 </div>
 
 <h1 align="center">Chip</h1>
