@@ -1,8 +1,12 @@
 # Releases
 
-Two tags are published. **`v2` is the stable one — use it.**
+Three tags are published. **`v3` is the stable one — use it.** `v2` and `v1` are the earlier releases, kept for
+history.
 
-## Unreleased — on `main`
+## v3 — stable (Chip 1.3.7)
+
+`com.deskbuddy.chip` 1.3.7, APK `android/Chip-1.3.7-debug.apk` (debug-signed, Android 7+). Everything below is in
+this release.
 
 - Chip stops when you leave it: the foreground service, the ongoing notification, the boot receiver and the
   battery-optimisation prompt are gone. The page's timers pause while Chip is away and carry on where they were.
@@ -27,7 +31,7 @@ Two tags are published. **`v2` is the stable one — use it.**
 - Permissions: `ACCESS_COARSE_LOCATION` added; `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `WAKE_LOCK`,
   `RECEIVE_BOOT_COMPLETED`, `POST_NOTIFICATIONS` and `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` removed.
 
-## v2 — stable
+## v2 — the earlier release
 
 The branding and documentation release: everything in `v1`, plus what you need to find, install and pair it. No
 behaviour change, and the APK is the same file.

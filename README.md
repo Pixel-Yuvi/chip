@@ -49,6 +49,18 @@
 
 <img src="docs/img/readme/divider.svg" width="100%" alt="">
 
+## Start here
+
+1. **Install.** Download [`android/Chip-1.3.7-debug.apk`](android/Chip-1.3.7-debug.apk) and tap it on an
+   Android 7 or newer phone. Allow "install unknown apps" for the app you opened it from.
+2. **Open Chip.** The face fills the screen. Swipe for the clock, timers and laptop screens; long-press the icon
+   for **Settings**.
+3. **Link your PC (optional).** Run `Chip.exe` on the laptop, press **Pair phone**, then on the phone open
+   **Settings → Scan QR**. Laptop stats, music and typing along come alive.
+
+That is the whole setup. No account, no sign-in, nothing runs while Chip is closed. The laptop can change its
+Wi-Fi address later — Chip finds it again by itself, with no second scan. MIT licence: use it, change it, share it.
+
 ## What it is
 
 Chip is the face from [DeskBuddy](https://github.com/Shriaman2005/deskbuddy) by **Aman Shrivastava** — the pixel-art buddy with
