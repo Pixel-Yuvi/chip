@@ -1,9 +1,18 @@
 # Releases
 
-Four tags are published. **`v1.3.8` is the stable one — use it.** `v3`, `v2` and `v1` are the earlier releases, kept for
+Five tags are published. **`v1.3.9` is the stable one — use it.** `v1.3.8`, `v3`, `v2` and `v1` are the earlier releases, kept for
 history.
 
-## v1.3.8 — stable (Chip 1.3.8)
+## v1.3.9 — stable (Chip 1.3.9)
+
+`com.deskbuddy.chip` 1.3.9, APK `android/Chip-1.3.9-debug.apk` (debug-signed, Android 7+), and the single-file
+`Chip-1.3.9-windows.exe`.
+
+- **The licence is in the built files**: the full MIT text now rides inside the APK (`assets/LICENSE`, copied from
+  the repo-root `LICENSE` at build time) and inside Chip.exe, and the exe's version info carries
+  `Copyright (c) 2026 Aman Shrivastava`. No behaviour changes.
+
+## v1.3.8 — Chip 1.3.8
 
 `com.deskbuddy.chip` 1.3.8, APK `android/Chip-1.3.8-debug.apk` (debug-signed, Android 7+), and the single-file
 `Chip-1.3.8-windows.exe`.

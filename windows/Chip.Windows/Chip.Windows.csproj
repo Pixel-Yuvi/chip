@@ -10,17 +10,21 @@
     <RootNamespace>ChipDesktop</RootNamespace>
     <AssemblyTitle>Chip</AssemblyTitle>
     <ApplicationIcon>chip.ico</ApplicationIcon>
-    <Version>1.3.8</Version>
-    <AssemblyVersion>1.3.8.0</AssemblyVersion>
-    <FileVersion>1.3.8.0</FileVersion>
+    <Version>1.3.9</Version>
+    <AssemblyVersion>1.3.9.0</AssemblyVersion>
+    <FileVersion>1.3.9.0</FileVersion>
     <Product>Chip</Product>
     <Company>DeskBuddy</Company>
+    <Copyright>Copyright (c) 2026 Aman Shrivastava</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Description>Windows companion for Chip on your phone: shows the Chip dashboard, runs the laptop bridge and pairs your phone over your Wi-Fi.</Description>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
 
   <ItemGroup>
     <Resource Include="chip.ico" />
+    <!-- The full MIT text rides inside the exe as an embedded resource, so the licence is in the built file, not only beside the source. -->
+    <EmbeddedResource Include="../../LICENSE" Link="LICENSE" />
   </ItemGroup>
 
   <ItemGroup>

@@ -44,6 +44,16 @@ dependencies {
     implementation 'com.google.zxing:core:3.5.3'
 }
 
+// The MIT licence text rides inside the APK (assets/LICENSE), so the built file carries it, not only the source.
+// It is the repo-root LICENSE, copied like the face page, never edited here.
+def stageLicense = tasks.register('stageLicense', Copy) {
+    def out = new File(buildDir, 'generated/assets')
+    from rootProject.file('../LICENSE')
+    into out
+}
+
+tasks.named('preBuild').configure { dependsOn stageLicense }
+
 // The face page stays upstream's: copy phone/www in at build time instead of forking it.
 def syncWww = tasks.register('syncWww', Copy) {
     def out = new File(buildDir, 'generated/assets/www')
