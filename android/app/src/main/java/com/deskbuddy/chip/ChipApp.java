@@ -24,8 +24,10 @@ public final class ChipApp extends Application {
     private Speaker speaker;
     private Dictation dictation;
     private HttpServer server;
+    private final LinkKeeper keeper = new LinkKeeper();
     private WeakReference<MainActivity> ui = new WeakReference<>(null);
     private float brightness = -1f;
+    private volatile boolean pendingReload;
 
     public static ChipApp get() {
         return instance;
@@ -120,6 +122,28 @@ public final class ChipApp extends Application {
     void reloadUi() {
         MainActivity activity = ui.get();
         if (activity != null) activity.reloadPage();
+    }
+
+    /** The paired PC answered at a new address: reload the face so its page is built with it. */
+    void laptopMoved() {
+        pendingReload = true;
+        reloadUi();
+    }
+
+    /** True once after the laptop address changed while the face was not in front (e.g. from Settings). */
+    synchronized boolean takePendingReload() {
+        boolean had = pendingReload;
+        pendingReload = false;
+        return had;
+    }
+
+    /** The PC-moved check runs only while the face is in front, so nothing polls the network in the background. */
+    void startLinkKeeper() {
+        keeper.start();
+    }
+
+    void stopLinkKeeper() {
+        keeper.stop();
     }
 
     void requestMic() {

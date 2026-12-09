@@ -61,6 +61,8 @@ final class Api {
                         return laptop(app, uri);
                     case "/api/settings/test":
                         return test(uri);
+                    case "/api/settings/relink":
+                        return relink(app);
                     case "/api/settings/place":
                         return place(app, uri);
                     case "/api/settings/place/auto":
@@ -218,6 +220,28 @@ final class Api {
             out.put("ok", false);
         }
         return json(out, 200);
+    }
+
+    /**
+     * Look for the paired PC at a new address. The app does this by itself while the face is open; this is the same
+     * search on demand, from Settings, so a user who is already there does not have to wait or scan again.
+     */
+    private static Reply relink(ChipApp app) throws Exception {
+        String url = app.prefs().laptopUrl();
+        LanFind.Target target = LanFind.parse(url);
+        if (target == null) {
+            return jsonString("{\"error\":\"no laptop is linked yet. Scan its QR code first\"}", 200);
+        }
+        String found = LanFind.find(target);
+        if (found == null) {
+            return jsonString("{\"error\":\"no PC answered with this code. Is Chip for Windows running, "
+                    + "on the same Wi-Fi?\"}", 200);
+        }
+        if (!found.equals(url)) {
+            app.prefs().setLaptopUrl(found);
+            app.laptopMoved();
+        }
+        return json(new JSONObject().put("found", found), 200);
     }
 
     private static Reply place(ChipApp app, Uri uri) throws Exception {

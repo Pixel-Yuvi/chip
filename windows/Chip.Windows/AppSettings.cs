@@ -8,7 +8,7 @@ namespace ChipDesktop
     /// <summary>What the window remembers between runs: the link's port, its pairing code, and whether other devices may use it.</summary>
     public sealed class AppSettings
     {
-        public const string Version = "1.3.6";
+        public const string Version = "1.3.7";
 
         public int Port { get; set; } = 8766;
         public string Token { get; set; } = NewToken();

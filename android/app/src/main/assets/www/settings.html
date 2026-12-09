@@ -29,13 +29,17 @@
   <section class="card">
     <h2>Laptop</h2>
     <p class="note">Only needed for laptop stats, music, typing along and dictation into the laptop. Run Chip for Windows
-      (or <code>python android/bridge-lan.py</code>), then scan its QR code — or paste the address it shows.</p>
+      (or <code>python android/bridge-lan.py</code>), then scan its QR code — or paste the address it shows.
+      Chip looks for the PC again by itself when its address changes, so a new QR scan is not needed.</p>
     <div class="row"><input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
         placeholder="http://192.168.1.5:8766/ab12cd34"></div>
     <div class="row">
       <button id="scan">Scan QR</button>
       <button id="test">Test</button>
       <button id="save" class="primary">Save</button>
+    </div>
+    <div class="row">
+      <button id="relink">Find the PC again</button>
     </div>
     <p class="note" id="laptop-note"></p>
   </section>
@@ -162,6 +166,17 @@
         + ". Check the address and its code.", "bad");
     }
     note($("laptop-note"), "No answer — is Chip for Windows running, on the same Wi-Fi? Check its firewall too.", "bad");
+  });
+
+  // The same search the app runs by itself while the face is open: the PC keeps its port and code when only its
+  // address changes, so Chip can look for it again instead of asking for another QR scan.
+  $("relink").addEventListener("click", async () => {
+    note($("laptop-note"), "Asking every address on this Wi-Fi for the PC…");
+    const answer = await post("/relink");
+    if (!answer) return note($("laptop-note"), "Could not run the search.", "bad");
+    if (answer.error) return note($("laptop-note"), answer.error, "bad");
+    $("url").value = answer.found;
+    note($("laptop-note"), "Found the PC at " + answer.found + ". The face reloads with it.", "good");
   });
 
   $("save").addEventListener("click", async () => {

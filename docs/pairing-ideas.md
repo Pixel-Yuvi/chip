@@ -52,12 +52,16 @@ Replace the single address field with a card: the laptop's name and address, a g
 *Why:* this is what makes the app feel like a normal app, and gives a one-tap way back when the link drops
 instead of hunting for the scanner again.
 
-## 6. Notice a changed laptop address and re-pair in one tap — medium
+## 6. Notice a changed laptop address and re-pair in one tap — done, with no tap needed
 
-A DHCP lease change kills the link silently. If the face has had no answer for a few minutes, show a small
-banner on the phone — "the PC's address looks new — pair again" — that opens the scanner directly.
+A DHCP lease change kills the link silently. **Done differently:** `LanFind` asks every address on the phone's
+own /24 for the saved `/<code>/stats` and keeps the first one that answers 200; `LinkKeeper` does that by itself
+while the face is open, then reloads the page at the new address. Settings has a **Find the PC again** button for
+the same search on demand, and the Windows pair sheet re-reads this PC's addresses every time it opens.
 
-*Why:* the most common silent breakage after setup, and today nothing hints at it.
+This covers the same ground as idea 7 without multicast: the port and the code survive an address change, so only
+the address has to be guessed. What is still open is a different *subnet* (guest Wi-Fi, another router) — there
+only a real discovery protocol or a new scan helps.
 
 ## 7. Find the PC over mDNS, QR as the fallback — large
 

@@ -61,6 +61,10 @@ public final class MainActivity extends Activity {
             web.onResume();
             web.resumeTimers();
         }
+        // The page was built with the address saved at load time: if the PC moved while Settings was open, or
+        // since the last visit, start over with the new one instead of showing a dead link.
+        if (ChipApp.get().takePendingReload()) reloadPage();
+        ChipApp.get().startLinkKeeper();
     }
 
     @Override
@@ -72,6 +76,7 @@ public final class MainActivity extends Activity {
             web.onPause();
             web.pauseTimers();
         }
+        ChipApp.get().stopLinkKeeper();
     }
 
     @Override

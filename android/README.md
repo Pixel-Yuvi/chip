@@ -76,6 +76,14 @@ The token in the path is the whole authorisation: keep it on your home Wi-Fi, an
 the bridge back to loopback-only. No file in `laptop/` or `phone/` is modified, so the dashboard's "Update now"
 still works.
 
+**A new address is not a new pairing.** The port and the code do not change when the laptop's DHCP lease renews,
+so `LanFind` looks for the PC again: it asks every address on the phone's own /24 for `/<code>/stats` and uses the
+first that answers 200 (a 403 is a different Chip with another code, and is left alone). `LinkKeeper` runs that
+search while the face is open — a few seconds after the saved address stops answering, then every 30 s, and once a
+minute while the PC stays away — saves the new address and reloads the page with it. Settings' **Find the PC
+again** button runs the same search on demand. A PC on a different network, or behind a guest Wi-Fi that blocks
+client-to-client traffic, still needs a new scan.
+
 Keeping Termux just for its sshd also works: install Termux and Termux:API, run the normal pairing, and the app can
 use `http://127.0.0.1:8765` the way kiFOSSk did. `bridge-lan.py` is for a phone with no Termux at all.
 

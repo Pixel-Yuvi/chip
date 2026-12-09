@@ -18,14 +18,14 @@
 <p align="center">
   <a href="https://github.com/Shriaman2005/deskbuddy"><img alt="A revival of DeskBuddy, by Aman Shrivastava" src="https://img.shields.io/badge/original-DeskBuddy%20by%20Aman%20Shrivastava-0a6673?style=for-the-badge&labelColor=0b1f24"></a>
   <img alt="Android 7+" src="https://img.shields.io/badge/android-7.0%2B-0a6673?style=for-the-badge&labelColor=0b1f24">
-  <img alt="Version 1.3.6" src="https://img.shields.io/badge/version-1.3.6-0a6673?style=for-the-badge&labelColor=0b1f24">
+  <img alt="Version 1.3.7" src="https://img.shields.io/badge/version-1.3.7-0a6673?style=for-the-badge&labelColor=0b1f24">
   <img alt="Windows companion" src="https://img.shields.io/badge/windows-.NET%208-0a6673?style=for-the-badge&labelColor=0b1f24">
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0a6673?style=for-the-badge&labelColor=0b1f24">
   <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-0a6673?style=for-the-badge&labelColor=0b1f24">
 </p>
 
 <p align="center">
-  <a href="android/Chip-1.3.6-debug.apk"><b>⬇ Download Chip 1.3.6 (APK)</b></a>
+  <a href="android/Chip-1.3.7-debug.apk"><b>⬇ Download Chip 1.3.7 (APK)</b></a>
   &nbsp;·&nbsp;
   <a href="#install">Install</a>
   &nbsp;·&nbsp;
@@ -137,7 +137,7 @@ face it draws. If the revival is useful to you, star his repository first: that 
 
 | Folder | What it is |
 | --- | --- |
-| `android/` | The app: Gradle + Java, `com.deskbuddy.chip` 1.3.6, Android 7+ (`minSdk 24`, `targetSdk 34`). Ships the built `Chip-1.3.6-debug.apk`. |
+| `android/` | The app: Gradle + Java, `com.deskbuddy.chip` 1.3.7, Android 7+ (`minSdk 24`, `targetSdk 34`). Ships the built `Chip-1.3.7-debug.apk`. |
 | `windows/` | `Chip.exe`: a .NET 8 WPF window that runs and supervises `laptop/bridge.py`, opens the bridge's own dashboard inside WebView2, and shows the pairing code as a QR code. |
 | `laptop/`, `phone/` | Upstream DeskBuddy, untouched — so the laptop dashboard's **Update now** keeps working. |
 | `docs/` | Screenshots, the animated README art in `docs/img/readme/`, and `pairing-ideas.md`. |
@@ -149,7 +149,7 @@ Nothing in `laptop/` or `phone/` is modified: the app and the companion are addi
 
 ## Install
 
-1. Download **[`android/Chip-1.3.6-debug.apk`](android/Chip-1.3.6-debug.apk)** (about 600 KB).
+1. Download **[`android/Chip-1.3.7-debug.apk`](android/Chip-1.3.7-debug.apk)** (about 600 KB).
 2. Get it onto the phone — USB, a message to yourself, or serve the folder from your laptop
    (`py -3 -m http.server 8000`, then open `http://<laptop-ip>:8000/` on the phone) — and tap it.
    Allow "install unknown apps" for whatever you opened it from.
@@ -176,7 +176,8 @@ pixel boxes, and holds the two things that belong to the phone rather than the l
   reloads and fetches the new forecast. With a laptop connected, the dashboard's own place still wins, as
   upstream intends.
 - **Laptop address** — the pairing URL, with **Test** asking the laptop for `/stats` before you save it, and
-  **Scan QR** to fill it in from the code Chip for Windows shows.
+  **Scan QR** to fill it in from the code Chip for Windows shows. **Find the PC again** repeats the search the
+  app runs by itself, for when you want the answer now.
 
 ## Link it to your laptop
 
@@ -207,6 +208,13 @@ address** → **Test** → **Save**.
 Either way, the token in the path is the whole authorisation — keep it on your own Wi-Fi, and press **New code**
 (or restart the script) if it leaks. Both proxies forward to the same untouched `laptop/bridge.py`.
 
+**When the PC's address changes** — a new DHCP lease after a few hours, or another network — the link does not need
+a new QR code. The port and the code stay the same, so the phone asks every address on its own Wi-Fi for
+`/<code>/stats` and uses the one that answers. It does this by itself while the face is open (a few seconds after a
+failed knock, then every 30 s, and once a minute while the PC stays away), saves the new address and reloads the
+page with it. Settings' **Find the PC again** button runs the same search on demand. This works on the same Wi-Fi;
+if the phone joined a different network, pair again.
+
 <p align="center">
   <img src="docs/img/readme/terminal.svg" width="100%" alt="A terminal: the APK builds, Chip.exe starts, prints its link address and the dashboard URL">
 </p>
@@ -226,7 +234,7 @@ cd android
 ```
 
 The APK lands in `android/app/build/outputs/apk/debug/app-debug.apk`, and the same run refreshes
-`android/Chip-1.3.6-debug.apk` — the file the releases ship. `VERSION` at the repo root sets the app's version
+`android/Chip-1.3.7-debug.apk` — the file the releases ship. `VERSION` at the repo root sets the app's version
 name, and the face page is copied from `phone/www` into `assets/www` by a Gradle task at build time.
 </details>
 

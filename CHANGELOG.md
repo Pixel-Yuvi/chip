@@ -18,6 +18,12 @@ Two tags are published. **`v2` is the stable one — use it.**
 - **The phone can scan that code**: `QrScanActivity` (ZXing core, camera preview, no Play Services) saves the
   address the QR carries and returns to the page underneath — the same settings page, reloaded with the new
   address, never a second copy on top of it. Reached from Settings' **Scan QR** button or the launcher shortcut.
+- **The link heals itself** (1.3.7): when the PC's Wi-Fi address changes — a new DHCP lease after a few hours, a
+  different network — the phone finds it again with no second QR scan. The port and the pairing code do not change,
+  so `LanFind` asks every address on the phone's own network for `/<code>/stats` and keeps the first that answers
+  200; `LinkKeeper` runs that check while the face is open (and only then), saves the new address and reloads the
+  page with it. Settings has a **Find the PC again** button for the same search on demand, and the Windows pair
+  sheet re-reads this PC's own addresses every time it opens, so the QR code it shows is never stale.
 - Permissions: `ACCESS_COARSE_LOCATION` added; `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `WAKE_LOCK`,
   `RECEIVE_BOOT_COMPLETED`, `POST_NOTIFICATIONS` and `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` removed.
 

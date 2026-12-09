@@ -149,6 +149,7 @@ public partial class MainWindow : Window
     /// </summary>
     void ShowPairCode()
     {
+        LanInfo.Refresh();   // the address may have changed since the window opened
         addresses = LanInfo.All();
         bool lan = settings.AllowLan;
         List<LanAddress> choices = lan ? addresses.ToList() : new List<LanAddress>();

@@ -60,6 +60,12 @@ namespace ChipDesktop
             return found.OrderBy(a => a.Rank).ThenBy(a => a.Address, StringComparer.Ordinal).ToList();
         }
 
+        /// <summary>
+        /// Forget the cached pick. The address changes when the PC joins another Wi-Fi or its lease renews, and a
+        /// QR code that carries the old one is the most common reason a phone can't reach this PC again.
+        /// </summary>
+        public static void Refresh() => cached = null;
+
         /// <summary>This PC's address on the home network, or 127.0.0.1 when there is none.</summary>
         public static string Address
         {

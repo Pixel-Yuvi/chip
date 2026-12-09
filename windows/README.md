@@ -35,6 +35,10 @@ Desktop Runtime. Remember the Chip folder once and that copy works from anywhere
 Start it, then on the phone long-press Chip's icon → **Settings** → **Laptop address** → scan the code in the window
 (or paste the address) → Save. The PHONE LINK card turns green within a few seconds, and Chip's laptop screens come alive.
 
+When this PC's address changes later — a new DHCP lease, another Wi-Fi — the phone finds it again by itself: it asks
+every address on its own network for the saved port and code, and reloads with the one that answers. The pair sheet
+also re-reads this PC's addresses every time it opens, so the QR code it shows is never the old one.
+
 Windows will ask once whether `Chip.exe` may use the network — **allow private networks**, or the phone can't
 connect. The port and pairing code are kept in `%APPDATA%\Chip\windows.json`.
 
