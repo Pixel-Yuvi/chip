@@ -25,7 +25,11 @@
 </p>
 
 <p align="center">
-  <a href="android/Chip-1.3.7-debug.apk"><b>⬇ Download Chip 1.3.7 (APK)</b></a>
+  <a href="android/Chip-1.3.7-debug.apk"><b>⬇ Download Chip 1.3.7 (APK, for the phone)</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Pixel-Yuvi/chip/releases/download/v3/Chip-1.3.7-windows.exe"><b>⬇ Chip 1.3.7 for Windows (EXE)</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Pixel-Yuvi/chip/releases/tag/v3">All files and source</a>
   &nbsp;·&nbsp;
   <a href="#install">Install</a>
   &nbsp;·&nbsp;
