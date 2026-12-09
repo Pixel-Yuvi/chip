@@ -25,7 +25,7 @@ The single `Chip.exe` that lands in `Chip.Windows\bin\Release\net8.0-windows\win
 Desktop Runtime. Remember the Chip folder once and that copy works from anywhere.
 
 The release ships that file self-contained instead (`--self-contained true -p:EnableCompressionInSingleFile=true`,
-about 69 MB), so a phone-owner who downloads `Chip-1.3.7-windows.exe` needs no .NET install at all.
+about 69 MB), so a phone-owner who downloads `Chip-1.3.8-windows.exe` needs no .NET install at all.
 
 ## What it does
 

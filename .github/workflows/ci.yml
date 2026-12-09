@@ -168,3 +168,36 @@ jobs:
       - name: macOS - bridge log
         if: failure() && runner.os == 'macOS'
         run: tail -n 80 ~/Library/Logs/deskbuddy-bridge.log || true
+  apps:
+    name: ${{ matrix.app }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: android
+            os: ubuntu-latest
+          - app: windows
+            os: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Android - build the APK
+        if: matrix.app == 'android'
+        uses: actions/setup-java@469b2e97aea1d3d60e87a8db5d5f76d7a0a29d47 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Android - build the APK
+        if: matrix.app == 'android'
+        run: |
+          cd android
+          ./gradlew assembleDebug
+      - name: Windows - set up .NET 8
+        if: matrix.app == 'windows'
+        uses: actions/setup-dotnet@67a3573d970d28b15a9d0d1d4e08e8f29a3a2d1a # v5.3.0
+        with:
+          dotnet-version: "8.0.x"
+      - name: Windows - build Chip.exe
+        if: matrix.app == 'windows'
+        shell: pwsh
+        run: dotnet build windows/Chip.Windows -c Release

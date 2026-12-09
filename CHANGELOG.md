@@ -1,9 +1,21 @@
 # Releases
 
-Three tags are published. **`v3` is the stable one — use it.** `v2` and `v1` are the earlier releases, kept for
+Four tags are published. **`v1.3.8` is the stable one — use it.** `v3`, `v2` and `v1` are the earlier releases, kept for
 history.
 
-## v3 — stable (Chip 1.3.7)
+## v1.3.8 — stable (Chip 1.3.8)
+
+`com.deskbuddy.chip` 1.3.8, APK `android/Chip-1.3.8-debug.apk` (debug-signed, Android 7+), and the single-file
+`Chip-1.3.8-windows.exe`.
+
+- **Update check in both apps**: Android Settings → **Check for updates** and the Windows **Check for updates**
+  button ask GitHub for the newest release, only when the user taps them. A newer release can be opened from the
+  app. Nothing checks or downloads in the background.
+- **CI builds both apps**: the `apps` job in `.github/workflows/ci.yml` builds the APK (`./gradlew assembleDebug`)
+  and `Chip.exe` (`dotnet build Chip.Windows -c Release`) on every push and pull request.
+- **Contributor files**: `CONTRIBUTING.md`, issue forms, and a pull request template.
+
+## v3 — Chip 1.3.7
 
 `com.deskbuddy.chip` 1.3.7, APK `android/Chip-1.3.7-debug.apk` (debug-signed, Android 7+). Everything below is in
 this release.

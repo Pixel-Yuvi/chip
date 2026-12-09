@@ -18,18 +18,18 @@
 <p align="center">
   <a href="https://github.com/Shriaman2005/deskbuddy"><img alt="A revival of DeskBuddy, by Aman Shrivastava" src="https://img.shields.io/badge/original-DeskBuddy%20by%20Aman%20Shrivastava-0a6673?style=for-the-badge&labelColor=0b1f24"></a>
   <img alt="Android 7+" src="https://img.shields.io/badge/android-7.0%2B-0a6673?style=for-the-badge&labelColor=0b1f24">
-  <img alt="Version 1.3.7" src="https://img.shields.io/badge/version-1.3.7-0a6673?style=for-the-badge&labelColor=0b1f24">
+  <img alt="Version 1.3.8" src="https://img.shields.io/badge/version-1.3.8-0a6673?style=for-the-badge&labelColor=0b1f24">
   <img alt="Windows companion" src="https://img.shields.io/badge/windows-.NET%208-0a6673?style=for-the-badge&labelColor=0b1f24">
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0a6673?style=for-the-badge&labelColor=0b1f24">
   <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-0a6673?style=for-the-badge&labelColor=0b1f24">
 </p>
 
 <p align="center">
-  <a href="android/Chip-1.3.7-debug.apk"><b>⬇ Download Chip 1.3.7 (APK, for the phone)</b></a>
+  <a href="android/Chip-1.3.8-debug.apk"><b>⬇ Download Chip 1.3.8 (APK, for the phone)</b></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Pixel-Yuvi/chip/releases/download/v3/Chip-1.3.7-windows.exe"><b>⬇ Chip 1.3.7 for Windows (EXE)</b></a>
+  <a href="https://github.com/Pixel-Yuvi/chip/releases/download/v1.3.8/Chip-1.3.8-windows.exe"><b>⬇ Chip 1.3.8 for Windows (EXE)</b></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Pixel-Yuvi/chip/releases/tag/v3">All files and source</a>
+  <a href="https://github.com/Pixel-Yuvi/chip/releases/tag/v1.3.8">All files and source</a>
   &nbsp;·&nbsp;
   <a href="#install">Install</a>
   &nbsp;·&nbsp;
@@ -55,7 +55,7 @@
 
 ## Start here
 
-1. **Install.** Download [`android/Chip-1.3.7-debug.apk`](android/Chip-1.3.7-debug.apk) and tap it on an
+1. **Install.** Download [`android/Chip-1.3.8-debug.apk`](android/Chip-1.3.8-debug.apk) and tap it on an
    Android 7 or newer phone. Allow "install unknown apps" for the app you opened it from.
 2. **Open Chip.** The face fills the screen. Swipe for the clock, timers and laptop screens; long-press the icon
    for **Settings**.
@@ -150,7 +150,7 @@ face it draws. If the revival is useful to you, star his repository first: that 
 
 | Folder | What it is |
 | --- | --- |
-| `android/` | The app: Gradle + Java, `com.deskbuddy.chip` 1.3.7, Android 7+ (`minSdk 24`, `targetSdk 34`). Ships the built `Chip-1.3.7-debug.apk`. |
+| `android/` | The app: Gradle + Java, `com.deskbuddy.chip` 1.3.8, Android 7+ (`minSdk 24`, `targetSdk 34`). Ships the built `Chip-1.3.8-debug.apk`. |
 | `windows/` | `Chip.exe`: a .NET 8 WPF window that runs and supervises `laptop/bridge.py`, opens the bridge's own dashboard inside WebView2, and shows the pairing code as a QR code. |
 | `laptop/`, `phone/` | Upstream DeskBuddy, untouched — so the laptop dashboard's **Update now** keeps working. |
 | `docs/` | Screenshots, the animated README art in `docs/img/readme/`, and `pairing-ideas.md`. |
@@ -162,7 +162,7 @@ Nothing in `laptop/` or `phone/` is modified: the app and the companion are addi
 
 ## Install
 
-1. Download **[`android/Chip-1.3.7-debug.apk`](android/Chip-1.3.7-debug.apk)** (about 600 KB).
+1. Download **[`android/Chip-1.3.8-debug.apk`](android/Chip-1.3.8-debug.apk)** (about 600 KB).
 2. Get it onto the phone — USB, a message to yourself, or serve the folder from your laptop
    (`py -3 -m http.server 8000`, then open `http://<laptop-ip>:8000/` on the phone) — and tap it.
    Allow "install unknown apps" for whatever you opened it from.
@@ -247,7 +247,7 @@ cd android
 ```
 
 The APK lands in `android/app/build/outputs/apk/debug/app-debug.apk`, and the same run refreshes
-`android/Chip-1.3.7-debug.apk` — the file the releases ship. `VERSION` at the repo root sets the app's version
+`android/Chip-1.3.8-debug.apk` — the file the releases ship. `VERSION` at the repo root sets the app's version
 name, and the face page is copied from `phone/www` into `assets/www` by a Gradle task at build time.
 </details>
 
@@ -299,9 +299,11 @@ dictate, and the camera is only the torch plus the QR scanner while you pair. Se
 
 ## Versions
 
-- **v3 — stable** (tag [`v3`](https://github.com/Pixel-Yuvi/chip/releases/tag/v3)) — the current release: Chip
-  1.3.7, with QR pairing in both directions, the in-app settings page, and a laptop link that finds the PC again by
-  itself when its Wi-Fi address changes.
+- **v1.3.8 — stable** (tag [`v1.3.8`](https://github.com/Pixel-Yuvi/chip/releases/tag/v1.3.8)) — the current release: Chip
+  1.3.8, with the update check in both apps, the CI build of both apps, and contributor files.
+- **v3** (tag [`v3`](https://github.com/Pixel-Yuvi/chip/releases/tag/v3)) — Chip 1.3.7, with QR pairing in both
+  directions, the in-app settings page, and a laptop link that finds the PC again by itself when its Wi-Fi address
+  changes.
 - **v2** (tag [`v2`](https://github.com/Pixel-Yuvi/chip/releases/tag/v2)) — the earlier release: the same APK as v1,
   plus this README, the icon and the phone screenshot.
 - **v1** (tag [`v1`](https://github.com/Pixel-Yuvi/chip/releases/tag/v1)) — the first complete build of the same

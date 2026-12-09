@@ -8,6 +8,8 @@ import android.provider.Settings;
 
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -63,6 +65,8 @@ final class Api {
                         return test(uri);
                     case "/api/settings/relink":
                         return relink(app);
+                    case "/api/settings/update":
+                        return update(ctx);
                     case "/api/settings/place":
                         return place(app, uri);
                     case "/api/settings/place/auto":
@@ -242,6 +246,73 @@ final class Api {
             app.laptopMoved();
         }
         return json(new JSONObject().put("found", found), 200);
+    }
+
+    /**
+     * Ask GitHub for the newest release, only when the user taps Check for updates in Settings. The release tag
+     * carries the version (v1.3.8), so no second version list can drift from the APK.
+     */
+    private static Reply update(Context ctx) throws Exception {
+        JSONObject out = new JSONObject();
+        String current = version(ctx);
+        out.put("current", current);
+        try {
+            HttpURLConnection connection = (HttpURLConnection) new URL(
+                    "https://api.github.com/repos/Pixel-Yuvi/chip/releases/latest").openConnection();
+            connection.setConnectTimeout(8000);
+            connection.setReadTimeout(8000);
+            connection.setRequestProperty("Accept", "application/vnd.github+json");
+            connection.setRequestProperty("User-Agent", "Chip-Android");
+            if (connection.getResponseCode() != 200) {
+                connection.disconnect();
+                out.put("ok", false).put("error", "GitHub did not answer");
+                return json(out, 200);
+            }
+            ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+            try (InputStream stream = connection.getInputStream()) {
+                byte[] chunk = new byte[4096];
+                int read;
+                while ((read = stream.read(chunk)) >= 0) buffer.write(chunk, 0, read);
+            }
+            connection.disconnect();
+            JSONObject release = new JSONObject(buffer.toString(StandardCharsets.UTF_8.name()));
+            String tag = release.optString("tag_name", "");
+            out.put("ok", true)
+                    .put("latest", tag)
+                    .put("url", release.optString("html_url", ""))
+                    .put("update", isNewer(current, tag));
+        } catch (Exception e) {
+            out.put("ok", false).put("error", "no answer from GitHub");
+        }
+        return json(out, 200);
+    }
+
+    /** True when the release tag is a higher dotted version than the one running. Old tags (v3) never count. */
+    static boolean isNewer(String current, String tag) {
+        int[] latest = dotted(tag);
+        int[] mine = dotted(current);
+        if (latest == null || mine == null) return false;
+        for (int i = 0; i < Math.max(latest.length, mine.length); i++) {
+            int a = i < latest.length ? latest[i] : 0;
+            int b = i < mine.length ? mine[i] : 0;
+            if (a != b) return a > b;
+        }
+        return false;
+    }
+
+    private static int[] dotted(String version) {
+        if (version == null) return null;
+        String value = version.trim();
+        if (value.startsWith("v") || value.startsWith("V")) value = value.substring(1);
+        if (!value.matches("[0-9]+(\\.[0-9]+)+")) return null;
+        String[] parts = value.split("\\.");
+        int[] numbers = new int[parts.length];
+        try {
+            for (int i = 0; i < parts.length; i++) numbers[i] = Integer.parseInt(parts[i]);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+        return numbers;
     }
 
     private static Reply place(ChipApp app, Uri uri) throws Exception {

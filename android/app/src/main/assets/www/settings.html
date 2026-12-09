@@ -49,6 +49,11 @@
     <p class="now" id="about-line">Chip for Android</p>
     <p class="note">Made by <b>Aman Shrivastava</b>, 2026. MIT licence: you may use, change and share it.
       The licence text is in <code>LICENSE</code> beside the app's source.</p>
+    <div class="row">
+      <button id="update">Check for updates</button>
+      <button id="release">Release page</button>
+    </div>
+    <p class="note" id="update-note"></p>
   </section>
 
   <p class="foot">Chip runs only while it is open. It stops when you leave it, and nothing starts at boot.</p>
@@ -184,6 +189,24 @@
     if (!answer) return note($("laptop-note"), "Could not save that.", "bad");
     note($("laptop-note"), "Saved. The face reloads with it.", "good");
     refresh();
+  });
+
+  $("update").addEventListener("click", async () => {
+    note($("update-note"), "Asking GitHub for the newest Chip…");
+    const answer = await post("/update");
+    if (!answer) return note($("update-note"), "Could not run the check.", "bad");
+    if (!answer.ok) return note($("update-note"), "GitHub did not answer. Check the network and try again.", "bad");
+    if (answer.update) {
+      return note($("update-note"), "Chip " + answer.latest + " is out. Open the release page to get it.", "good");
+    }
+    note($("update-note"), "You have the latest Chip (" + answer.current + ").", "good");
+  });
+
+  $("release").addEventListener("click", async () => {
+    try {
+      await fetch("/api/launch?app=browser", { method: "POST", cache: "no-store" });
+    } catch (e) { /* the browser opens over this page */ }
+    note($("update-note"), "The browser did not open? Go to github.com/Pixel-Yuvi/chip/releases", "warn");
   });
 
   $("city").addEventListener("keydown", (e) => {

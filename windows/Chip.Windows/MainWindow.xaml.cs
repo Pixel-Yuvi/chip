@@ -7,6 +7,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
+using System.Diagnostics;
+using System.Text.Json;
 using Microsoft.Web.WebView2.Core;
 
 namespace ChipDesktop;
@@ -27,6 +29,7 @@ public partial class MainWindow : Window
     static readonly Brush Calm = new SolidColorBrush(Color.FromRgb(0x8E, 0x8E, 0x8E));
 
     static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(6) };
+    static readonly HttpClient UpdateHttp = new() { Timeout = TimeSpan.FromSeconds(10) };
 
     readonly AppSettings settings;
     readonly BridgeHost bridge;
@@ -217,6 +220,84 @@ public partial class MainWindow : Window
     {
         PairSheet.Visibility = Visibility.Collapsed;
         Dash.Visibility = Visibility.Visible;
+    }
+
+    /// <summary>
+    /// Ask GitHub for the newest release, only when the user taps Check for updates. The tag carries the version
+    /// (v1.3.8), so no second version list can drift from the exe. A newer release opens its page in the browser.
+    /// </summary>
+    async void OnCheckUpdate(object sender, RoutedEventArgs e)
+    {
+        string current = AppSettings.Version;
+        CheckUpdateButton.IsEnabled = false;
+        CheckUpdateButton.Content = "Checking…";
+        try
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get,
+                "https://api.github.com/repos/Pixel-Yuvi/chip/releases/latest");
+            request.Headers.TryAddWithoutValidation("Accept", "application/vnd.github+json");
+            request.Headers.TryAddWithoutValidation("User-Agent", "Chip-Windows");
+            using HttpResponseMessage answer = await UpdateHttp.SendAsync(request);
+            if (!answer.IsSuccessStatusCode)
+            {
+                MessageBox.Show(this, "GitHub did not answer when Chip asked for the newest release.\n\nCheck the network and try again.", "Chip", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            string body = await answer.Content.ReadAsStringAsync();
+            using JsonDocument release = JsonDocument.Parse(body);
+            string tag = release.RootElement.GetProperty("tag_name").GetString() ?? "";
+            string url = release.RootElement.GetProperty("html_url").GetString() ?? "";
+            if (IsNewer(current, tag))
+            {
+                MessageBoxResult open = MessageBox.Show(this,
+                    $"Chip {tag.TrimStart('v', 'V')} is out. This app has {current}.\n\nOpen the release page to get the new files?",
+                    "Chip", MessageBoxButton.YesNo, MessageBoxImage.Information);
+                if (open == MessageBoxResult.Yes && url.Length > 0)
+                    Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+            }
+            else
+            {
+                MessageBox.Show(this, $"You have the latest Chip ({current}).", "Chip", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
+        catch (Exception)
+        {
+            MessageBox.Show(this, "GitHub did not answer when Chip asked for the newest release.\n\nCheck the network and try again.", "Chip", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+        finally
+        {
+            CheckUpdateButton.Content = "Check for updates";
+            CheckUpdateButton.IsEnabled = true;
+        }
+    }
+
+    /// <summary>True when the release tag is a higher dotted version than the one running. Old tags (v3) never count.</summary>
+    static bool IsNewer(string current, string tag)
+    {
+        int[]? latest = Dotted(tag);
+        int[]? mine = Dotted(current);
+        if (latest is null || mine is null) return false;
+        for (int i = 0; i < Math.Max(latest.Length, mine.Length); i++)
+        {
+            int a = i < latest.Length ? latest[i] : 0;
+            int b = i < mine.Length ? mine[i] : 0;
+            if (a != b) return a > b;
+        }
+        return false;
+    }
+
+    static int[]? Dotted(string? version)
+    {
+        if (string.IsNullOrWhiteSpace(version)) return null;
+        string value = version.Trim().TrimStart('v', 'V');
+        string[] parts = value.Split('.');
+        if (parts.Length < 2) return null;
+        int[] numbers = new int[parts.Length];
+        for (int i = 0; i < parts.Length; i++)
+        {
+            if (!int.TryParse(parts[i], out numbers[i])) return null;
+        }
+        return numbers;
     }
 
     void OnCopy(object sender, RoutedEventArgs e)

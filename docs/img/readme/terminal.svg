@@ -23,7 +23,7 @@
     <text x="30" y="72" fill="#5f8b96">$</text>
     <text x="50" y="72" fill="#e9f7ff">cd android &amp;&amp; ./gradlew assembleDebug</text>
     <text x="30" y="104" fill="#7ce6a0" opacity="0.9">
-      BUILD SUCCESSFUL · Chip-1.3.7-debug.apk
+      BUILD SUCCESSFUL · Chip-1.3.8-debug.apk
       <animate attributeName="opacity" values="0.55;0.95;0.55" dur="4s" repeatCount="indefinite"/>
     </text>
 

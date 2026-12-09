@@ -25,11 +25,15 @@
                     <TextBlock Text="dashboard" Foreground="#8E8E8E" FontSize="12" Margin="10,0,0,0"
                                VerticalAlignment="Center"/>
                 </StackPanel>
-                <Button Content="Pair phone"
-                        HorizontalAlignment="Right" VerticalAlignment="Center"
-                        Padding="14,6" BorderThickness="0" Cursor="Hand"
-                        Background="#2EE6F2" Foreground="#000000"
-                        FontWeight="SemiBold" Click="OnPair"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button x:Name="CheckUpdateButton" Content="Check for updates"
+                            Margin="0,0,8,0" Padding="14,6" BorderThickness="0" Cursor="Hand"
+                            Background="#17303A" Foreground="#CFE9F1" Click="OnCheckUpdate"/>
+                    <Button Content="Pair phone"
+                            Padding="14,6" BorderThickness="0" Cursor="Hand"
+                            Background="#2EE6F2" Foreground="#000000"
+                            FontWeight="SemiBold" Click="OnPair"/>
+                </StackPanel>
             </Grid>
         </Border>
 
