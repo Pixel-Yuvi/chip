@@ -47,3 +47,4 @@ worker and counsellor seats, because spawning paid model calls is the
 user's keys and choice. The worktree/branch/board mechanics are real
 git, not a mock. For a real-tool proof, run the WORKFLOW.md commands
 with `opencode run`, `pi -p`, or `claude -p` in each worktree.
+Real-tool trial: opencode worker + pi worker, counsellor opencode; both accepted and merged.
