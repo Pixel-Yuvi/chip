@@ -157,8 +157,11 @@
     const answer = await post("/test", { url });
     if (!answer) return note($("laptop-note"), "Could not run the test.", "bad");
     if (answer.ok) return note($("laptop-note"), "The laptop answered — tap Save to use it.", "good");
-    if (answer.error) return note($("laptop-note"), "No answer — is Chip for Windows running, on the same Wi-Fi?", "bad");
-    note($("laptop-note"), "The laptop answered " + answer.status + ". Check the address and its code.", "bad");
+    if (answer.status) {
+      return note($("laptop-note"), "The laptop answered " + answer.status
+        + ". Check the address and its code.", "bad");
+    }
+    note($("laptop-note"), "No answer — is Chip for Windows running, on the same Wi-Fi? Check its firewall too.", "bad");
   });
 
   $("save").addEventListener("click", async () => {
