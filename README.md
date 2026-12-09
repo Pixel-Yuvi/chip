@@ -1,7 +1,3 @@
-<div align="center">
-  <img src="docs/img/app-face.png" width="320" alt="Chip on a phone: glowing cyan pixel eyes and a small mouth on a black screen, above the clock, weather and air-quality pill">
-</div>
-
 <h1 align="center">Chip</h1>
 
 <p align="center">
