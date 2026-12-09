@@ -1,7 +1,7 @@
 # Task: trial-smoke real tool run
 
 - id: 2026-12-09-trial-smoke
-- status: running
+- status: done
 - owner (worker): pi
 - branch: agent/trial-smoke
 - worktree: ../chip-wt/trial-smoke
@@ -38,4 +38,4 @@ grep -F 'Real-tool trial: opencode worker + pi worker, counsellor opencode; both
 - worker summary: Appended the required line to agents/SMOKE.md and grep passed.
 - counsellor verdict: accept — only allowed files changed; exact line present; test PASS.
 - CEO decision: merge — counsellor accept + test pass.
-- merged commit: pending
+- merged commit: 3d7e498

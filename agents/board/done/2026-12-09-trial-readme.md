@@ -1,7 +1,7 @@
 # Task: trial-readme real tool run
 
 - id: 2026-12-09-trial-readme
-- status: running
+- status: done
 - owner (worker): opencode
 - branch: agent/trial-readme
 - worktree: ../chip-wt/trial-readme
@@ -38,4 +38,4 @@ grep -F 'Trial run: 2026-12-09 real tools (opencode worker + pi worker), counsel
 - worker summary: Appended the exact trial-run line to `agents/README.md` (line 15). Verified the line is present via grep match for the card's test string. No other files changed; no commit made.
 - counsellor verdict: accept — only allowed files changed; exact line present; test PASS.
 - CEO decision: merge — counsellor accept + test pass.
-- merged commit: pending
+- merged commit: bb9af9a
