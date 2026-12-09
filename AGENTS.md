@@ -90,3 +90,13 @@ user. Stage 2 (Android app + installers) waits in `docs/port/later/`: don't star
 - Attention/notifications keep only the source app's name, never content. No webcam.
 - Don't clear caches; don't touch GNOME Builder/Flatpak setups.
 - Testing on the phone: undo what you started (e.g. reset a test focus timer so it doesn't count).
+
+## Multi-agent system (Way A, OpenCode CEO)
+- Design: `docs/multi-agent-system.md`. Rules: `agents/CEO.md`. Workflow: `agents/WORKFLOW.md`. Board: `agents/board/` (one card per job, copy `TEMPLATE.md`).
+- CEO = OpenCode main agent (`.opencode/agent/ceo.md`, command `/ceo-task <task>`). It splits work, assigns workers, checks, merges. It does not do bulk coding itself.
+- Workers = OpenCode sub-agents (`.opencode/agent/worker.md`), Pi (`pi -p`), or Claude (`claude -p`). One card, one branch (`agent/<slug>`), one worktree OUTSIDE the repo (`../chip-wt/<slug>`). They run in parallel.
+- Counsellor = a different model/tool than the worker (`.opencode/agent/counsellor.md`). Read-only. It accepts or rejects each diff with file:line. A reject blocks the merge.
+- Ownership: a card lists exact allowed files. Two live cards never list the same file. `agents/board/**` is CEO-only. `phone/` and `laptop/` stay untouched unless the card names them.
+- Merge gate: card exists, counsellor accept, card test command passes, `git diff --check` clean. One merge at a time, then delete branch + worktree. See `agents/WORKFLOW.md`.
+- Freebuff = Chip app worker (android/windows builds, releases). One job at a time. Antigravity and T3 Code = watch only; they never control workers.
+- No background agent runs. Work starts only when the user gives a task. Never write keys/secrets in the repo, cards, or commits. Push/release/deploy/delete stay human-approved.
