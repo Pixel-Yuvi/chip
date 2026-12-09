@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/img/readme/hero.svg" width="100%" alt="Chip: glowing pixel eyes and a big cyan CHIP wordmark on a dark CRT-style screen">
+  <img src="docs/img/app-face.png" width="320" alt="Chip on a phone: glowing cyan pixel eyes and a small mouth on a black screen, above the clock, weather and air-quality pill">
 </div>
 
 <h1 align="center">Chip</h1>
@@ -72,9 +72,6 @@ This repository removes both. It keeps the exact same face page (`phone/www`, co
 never forked) and wraps it in a native Android app that answers the same `/api/*` calls in Java. The result is a
 normal APK you install once, and a normal app icon in your launcher.
 
-<p align="center">
-  <img src="docs/img/app-face.png" width="300" alt="Chip on a phone: glowing cyan pixel eyes and a small mouth on a black screen, above the clock, weather and air-quality pill">
-</p>
 <p align="center">
   <sub>The app on a 390 × 844 phone screen — eyes, the clock/weather pill, and the page dots.</sub>
 </p>
