@@ -298,8 +298,11 @@ dictate, and the camera is only the torch plus the QR scanner while you pair. Se
 
 ## Versions
 
-- **v2 — stable** (tag [`v2`](https://github.com/Pixel-Yuvi/chip/releases/tag/v2)) — the current release: the app
-  and the Windows companion, with the docs, icon and screenshot in this README.
+- **v3 — stable** (tag [`v3`](https://github.com/Pixel-Yuvi/chip/releases/tag/v3)) — the current release: Chip
+  1.3.7, with QR pairing in both directions, the in-app settings page, and a laptop link that finds the PC again by
+  itself when its Wi-Fi address changes.
+- **v2** (tag [`v2`](https://github.com/Pixel-Yuvi/chip/releases/tag/v2)) — the earlier release: the same APK as v1,
+  plus this README, the icon and the phone screenshot.
 - **v1** (tag [`v1`](https://github.com/Pixel-Yuvi/chip/releases/tag/v1)) — the first complete build of the same
   app and companion.
 
