@@ -40,12 +40,15 @@ namespace ChipDesktop
         public string BindAddress { get; private set; }
         public int Port { get; private set; }
         public string Token { get; private set; }
+
+        /// <summary>The address the pairing URL is written with, when the window picks one of several LAN addresses.</summary>
+        public string? UrlHost { get; set; }
         public bool Running { get; private set; }
 
         /// <summary>When the phone last made a request through the link (nothing is remembered across restarts).</summary>
         public DateTime? LastPhoneRequest { get; private set; }
 
-        public string Url => $"http://{(BindAddress == "0.0.0.0" ? LanInfo.Address : "127.0.0.1")}:{Port}/{Token}";
+        public string Url => $"http://{(BindAddress == "0.0.0.0" ? UrlHost ?? LanInfo.Address : "127.0.0.1")}:{Port}/{Token}";
 
         public event Action<string>? Log;
 

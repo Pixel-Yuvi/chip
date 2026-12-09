@@ -15,6 +15,10 @@ namespace ChipDesktop
         public bool AllowLan { get; set; } = true;
         public bool StartBridge { get; set; } = true;
 
+        /// <summary>The LAN address the last QR code carried ("" = pick the best one). Remembered so a PC with a
+        /// VPN or Hyper-V adapter keeps handing the phone the same reachable address.</summary>
+        public string Address { get; set; } = "";
+
         /// <summary>The Chip folder this exe uses, remembered when the exe is not inside it (e.g. on the Desktop).</summary>
         public string ChipFolder { get; set; } = "";
 
@@ -68,6 +72,7 @@ namespace ChipDesktop
             if (Port < 1024 || Port > 65535) Port = 8766;
             Token = Sanitize(Token) ?? NewToken();
             ChipFolder = (ChipFolder ?? "").Trim();
+            Address = (Address ?? "").Trim();
         }
 
         /// <summary>A fresh 8-hex-digit pairing code.</summary>

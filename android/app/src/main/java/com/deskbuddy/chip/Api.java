@@ -40,7 +40,7 @@ final class Api {
             if ("GET".equals(method)) {
                 if (path.equals("/api/status")) return json(status(ctx), 200);
                 if (path.equals("/api/dictate/status")) return json(app.dictation().status(), 200);
-                if (path.equals("/api/settings")) return json(settings(), 200);
+                if (path.equals("/api/settings")) return json(settings(ctx), 200);
             } else if ("POST".equals(method)) {
                 switch (path) {
                     case "/api/brightness":
@@ -170,16 +170,27 @@ final class Api {
         }
     }
 
-    /** What the settings page shows: the laptop link, and the weather place (null = config.js's own). */
-    private static JSONObject settings() throws Exception {
+    /** What the settings page shows: the laptop link, the weather place (null = config.js's own), and the version. */
+    private static JSONObject settings(Context ctx) throws Exception {
         ChipApp app = ChipApp.get();
         String laptop = app.prefs().laptopUrl();
         JSONObject out = new JSONObject();
         out.put("laptop", laptop);
         out.put("laptopDefault", Prefs.DEFAULT_LAPTOP.equals(laptop));
+        out.put("version", version(ctx));
         Place.Spot spot = app.prefs().place();
         out.put("place", spot == null ? JSONObject.NULL : spotJson(spot));
         return out;
+    }
+
+    /** The version the phone actually runs, so the About card never drifts from the APK. */
+    private static String version(Context ctx) {
+        try {
+            String name = ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0).versionName;
+            return name == null ? "" : name;
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     private static Reply laptop(ChipApp app, Uri uri) {

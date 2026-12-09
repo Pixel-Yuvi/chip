@@ -1,6 +1,11 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net.Http;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Threading;
 using Microsoft.Web.WebView2.Core;
 
@@ -9,16 +14,25 @@ namespace ChipDesktop;
 /// <summary>
 /// The app is the dashboard: <c>laptop/bridge.py</c> serves the same page Chrome opened, and this window loads it at
 /// its own origin so every dashboard route (settings, connections, skins) works exactly as it does in a browser.
-/// The one piece of chrome is the pairing button, which shows the phone link as a QR code to scan.
+/// The one piece of chrome is the pairing button: the phone link as a QR code, the address it carries, and a test
+/// that proves the link answers before anyone walks off with a code the phone cannot reach.
 /// </summary>
 public partial class MainWindow : Window
 {
     const string Dashboard = "http://127.0.0.1:8765/";
 
+    static readonly Brush Good = new SolidColorBrush(Color.FromRgb(0x5D, 0xFF, 0x9E));
+    static readonly Brush Warn = new SolidColorBrush(Color.FromRgb(0xFF, 0xB3, 0x47));
+    static readonly Brush Bad = new SolidColorBrush(Color.FromRgb(0xFF, 0x6B, 0x7A));
+    static readonly Brush Calm = new SolidColorBrush(Color.FromRgb(0x8E, 0x8E, 0x8E));
+
+    static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(6) };
+
     readonly AppSettings settings;
     readonly BridgeHost bridge;
     readonly LanProxy proxy;
     readonly DispatcherTimer timer;
+    IReadOnlyList<LanAddress> addresses = Array.Empty<LanAddress>();
     bool loaded;
     bool bridgeWanted;
 
@@ -128,19 +142,72 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>
+    /// The address the QR carries. More than one network means the old "pick the default route" guess could hand the
+    /// phone a VPN or Hyper-V address it can never reach, so every real LAN address is offered and the last choice is
+    /// remembered.
+    /// </summary>
     void ShowPairCode()
     {
+        addresses = LanInfo.All();
+        bool lan = settings.AllowLan;
+        List<LanAddress> choices = lan ? addresses.ToList() : new List<LanAddress>();
+
+        if (AddressPicker.Items.Count != choices.Count || choices.Count > 0 &&
+            AddressPicker.Items.Cast<object>().Select(i => i.ToString()).SequenceEqual(choices.Select(c => c.ToString())) == false)
+        {
+            AddressPicker.Items.Clear();
+            foreach (LanAddress choice in choices) AddressPicker.Items.Add(choice);
+            if (choices.Count > 0)
+            {
+                int keep = choices.FindIndex(c => c.Address == settings.Address);
+                AddressPicker.SelectedIndex = keep >= 0 ? keep : 0;
+            }
+        }
+
+        AddressRow.Visibility = choices.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
+
+        string host = choices.Count > 0
+            ? (AddressPicker.SelectedItem is LanAddress picked ? picked.Address : choices[0].Address)
+            : "127.0.0.1";
+        proxy.UrlHost = host;
+
         string url = proxy.Url;
         PairUrl.Text = url;
         PairQr.Source = QrCode.For(url);
-        PairHint.Text = settings.AllowLan
-            ? "Scan this in Chip on the phone."
-            : "This link only listens on this PC — turn on the Wi-Fi link to let the phone in.";
+
+        if (!lan)
+        {
+            PairHint.Foreground = Warn;
+            PairHint.Text = "The Wi-Fi link is off, so this address only works on this PC. Turn the link on to let the phone in.";
+        }
+        else if (addresses.Count == 0)
+        {
+            PairHint.Foreground = Warn;
+            PairHint.Text = "This PC has no Wi-Fi or Ethernet address. Join the same Wi-Fi as the phone, then reopen this sheet.";
+        }
+        else
+        {
+            PairHint.Foreground = Calm;
+            PairHint.Text = addresses.Count > 1
+                ? "Pick the address on the same Wi-Fi as the phone. Wrong one? The phone will say the PC did not answer."
+                : "Scan this in Chip on the phone.";
+        }
+
+        TestResult.Visibility = Visibility.Collapsed;
+    }
+
+    void OnAddressChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (AddressPicker.SelectedItem is not LanAddress picked) return;
+        settings.Address = picked.Address;
+        settings.Save();
+        ShowPairCode();
     }
 
     void OnPair(object sender, RoutedEventArgs e)
     {
-        if (PairQr.Source is null) ShowPairCode();
+        ShowPairCode();
         Dash.Visibility = Visibility.Collapsed;   // WebView2 is a native child window: move it out of the way
         PairSheet.Visibility = Visibility.Visible;
     }
@@ -156,11 +223,56 @@ public partial class MainWindow : Window
         try
         {
             Clipboard.SetText(proxy.Url);
+            PairHint.Foreground = Calm;
             PairHint.Text = "Address copied. Paste it into Chip → Settings → Laptop address if you can't scan.";
         }
         catch (Exception)
         {
             PairHint.Text = proxy.Url;
+        }
+    }
+
+    /// <summary>
+    /// Ask the link for /stats from this PC, through the same address the phone was given. It separates the three
+    /// things that look identical on the phone — the code is right, the port is blocked, or nothing is listening.
+    /// </summary>
+    async void OnTestLink(object sender, RoutedEventArgs e)
+    {
+        string url = proxy.Url;
+        TestResult.Visibility = Visibility.Visible;
+        TestResult.Foreground = Calm;
+        TestResult.Text = "Asking " + url + "/stats …";
+
+        try
+        {
+            using HttpResponseMessage answer = await Http.GetAsync(url + "/stats");
+            if (answer.IsSuccessStatusCode)
+            {
+                TestResult.Foreground = Good;
+                TestResult.Text = "The link answers. That QR works — scan it and the phone should connect.";
+            }
+            else if ((int)answer.StatusCode == 403)
+            {
+                TestResult.Foreground = Bad;
+                TestResult.Text = "The link is up but rejected the code. Scan the QR shown here, not an old screenshot.";
+            }
+            else
+            {
+                TestResult.Foreground = Warn;
+                TestResult.Text = $"The link answered {(int)answer.StatusCode}. The bridge behind it may not be up: open the dashboard first.";
+            }
+        }
+        catch (TaskCanceledException)
+        {
+            TestResult.Foreground = Bad;
+            TestResult.Text = $"No answer in 6 s. Windows Firewall is probably blocking port {settings.Port} on " +
+                              "private networks: allow Chip when Windows asks, or add an inbound rule for that port.";
+        }
+        catch (Exception error)
+        {
+            TestResult.Foreground = Bad;
+            TestResult.Text = $"Nothing answered on {proxy.Url}. Is another program using port {settings.Port}? " +
+                              $"({error.GetType().Name})";
         }
     }
 }

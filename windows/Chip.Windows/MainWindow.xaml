@@ -37,29 +37,64 @@
         <wv2:WebView2 x:Name="Dash" Grid.Row="1"/>
 
         <!-- Pairing sheet. WebView2 is a native child window, so it is hidden while this sheet is up. -->
-        <Border x:Name="PairSheet" Grid.Row="0" Grid.RowSpan="2" Visibility="Collapsed" Background="#F2000000">
-            <Border Background="#0B0B0B" BorderBrush="#2E2E2E" BorderThickness="1" CornerRadius="14"
+        <Border x:Name="PairSheet" Grid.Row="0" Grid.RowSpan="2" Visibility="Collapsed" Background="#E6000000">
+            <Border Background="#0A0F14" BorderBrush="#1D3B45" BorderThickness="1" CornerRadius="16"
                     HorizontalAlignment="Center" VerticalAlignment="Center"
-                    Padding="28" MaxWidth="440">
+                    Padding="24" MaxWidth="470">
                 <StackPanel>
-                    <TextBlock Text="Pair your phone" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                    <TextBlock Foreground="#8E8E8E" TextWrapping="Wrap" Margin="0,0,0,16"
-                               Text="Open Chip on the phone, long-press its icon → Settings → Scan QR. Both devices must be on the same Wi-Fi."/>
+                    <TextBlock Text="PAIR YOUR PHONE" Foreground="#2EE6F2" FontSize="11" FontWeight="Bold"
+                               Margin="2,0,0,6"/>
+                    <TextBlock Text="Scan this with Chip on your phone" FontSize="21" FontWeight="SemiBold"
+                               Margin="0,0,0,4"/>
+                    <TextBlock Foreground="#8E8E8E" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,14"
+                               Text="Both devices on the same Wi-Fi. No cable, no typing."/>
 
-                    <Border Background="#FFFFFF" CornerRadius="8" Padding="12" HorizontalAlignment="Center">
-                        <Image x:Name="PairQr" Width="260" Height="260"
+                    <Border Background="#0F171D" CornerRadius="8" Padding="10,8" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Foreground="#CFE9F1" FontSize="12" TextWrapping="Wrap">
+                                1. Chip on the phone → long-press its icon → <Run FontWeight="SemiBold">Settings</Run>
+                            </TextBlock>
+                            <TextBlock Foreground="#CFE9F1" FontSize="12" TextWrapping="Wrap">
+                                2. Tap <Run FontWeight="SemiBold">Scan QR</Run> and point it at this code
+                            </TextBlock>
+                            <TextBlock Foreground="#CFE9F1" FontSize="12" TextWrapping="Wrap">
+                                3. The phone shows <Run FontWeight="SemiBold">"the PC answered"</Run> when it is linked
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#FFFFFF" CornerRadius="10" Padding="10" HorizontalAlignment="Center">
+                        <Image x:Name="PairQr" Width="236" Height="236"
                                RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                     </Border>
 
                     <TextBlock x:Name="PairUrl" Foreground="#2EE6F2" FontFamily="Consolas" FontSize="12"
                                TextWrapping="Wrap" TextAlignment="Center" Margin="0,14,0,0"/>
+
+                    <StackPanel x:Name="AddressRow" Margin="0,12,0,0" Visibility="Collapsed">
+                        <TextBlock Text="This PC's address" Foreground="#8E8E8E" FontSize="11" Margin="2,0,0,4"/>
+                        <ComboBox x:Name="AddressPicker" Padding="6,4"
+                                  SelectionChanged="OnAddressChanged"/>
+                    </StackPanel>
+
                     <TextBlock x:Name="PairHint" Foreground="#8E8E8E" FontSize="12"
                                TextWrapping="Wrap" TextAlignment="Center" Margin="0,10,0,0"/>
 
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
-                        <Button Content="Copy address" Click="OnCopy" Padding="14,8" Margin="0,0,8,0"/>
-                        <Button Content="Close" Click="OnClosePair" Padding="14,8"/>
-                    </StackPanel>
+                    <TextBlock x:Name="TestResult" FontSize="12" TextWrapping="Wrap" TextAlignment="Center"
+                               Margin="0,8,0,0" Visibility="Collapsed"/>
+
+                    <Grid Margin="0,16,0,0">
+                        <Button Content="Test link" Click="OnTestLink" HorizontalAlignment="Left"
+                                Padding="14,7" BorderThickness="0" Background="#17303A" Foreground="#CFE9F1"
+                                Cursor="Hand"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="Copy address" Click="OnCopy" Padding="12,7" Margin="0,0,8,0"
+                                    BorderThickness="0" Background="#17303A" Foreground="#CFE9F1" Cursor="Hand"/>
+                            <Button Content="Close" Click="OnClosePair" Padding="14,7"
+                                    BorderThickness="0" Background="#2EE6F2" Foreground="#000000"
+                                    FontWeight="SemiBold" Cursor="Hand"/>
+                        </StackPanel>
+                    </Grid>
                 </StackPanel>
             </Border>
         </Border>

@@ -40,6 +40,13 @@
     <p class="note" id="laptop-note"></p>
   </section>
 
+  <section class="card">
+    <h2>About</h2>
+    <p class="now" id="about-line">Chip for Android</p>
+    <p class="note">Made by <b>Aman Shrivastava</b>, 2026. MIT licence: you may use, change and share it.
+      The licence text is in <code>LICENSE</code> beside the app's source.</p>
+  </section>
+
   <p class="foot">Chip runs only while it is open. It stops when you leave it, and nothing starts at boot.</p>
 </main>
 
@@ -70,6 +77,21 @@
     else delete el.dataset.tone;
   }
 
+  /**
+   * Ask the saved laptop for its stats, from the phone, so the page can say "the PC answered" or "no
+   * answer" instead of leaving a silent link. This is the check the user would do by hand.
+   */
+  async function verify(url, el) {
+    note(el, "Linked to " + url + " — asking the PC…");
+    const answer = await post("/test", { url });
+    if (answer && answer.ok) return note(el, "Linked to " + url + " — the PC answered.", "good");
+    if (answer && answer.status) {
+      return note(el, "Linked to " + url + " — the PC answered " + answer.status
+        + ". Check the address and its code.", "bad");
+    }
+    note(el, "Linked to " + url + " — no answer. Same Wi-Fi? Check the firewall on the PC.", "bad");
+  }
+
   async function refresh() {
     const s = await getJSON("/api/settings");
     const placeNote = $("place-note");
@@ -78,8 +100,9 @@
       return;
     }
     $("url").value = s.laptopDefault ? "" : s.laptop;
-    note($("laptop-note"), s.laptopDefault ? "No laptop linked: standalone Chip."
-      : "Linked to " + s.laptop);
+    if (s.version) $("about-line").innerHTML = "Chip for Android <b>" + esc(s.version) + "</b> · MIT licence";
+    if (s.laptopDefault) note($("laptop-note"), "No laptop linked: standalone Chip.");
+    else verify(s.laptop, $("laptop-note"));
     const spot = s.place;
     $("place-now").innerHTML = spot
       ? "<b>" + esc(spot.name) + "</b> · " + Number(spot.lat).toFixed(2) + ", " + Number(spot.lon).toFixed(2)
